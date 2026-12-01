@@ -75,8 +75,12 @@ const verifiedLocations: CampusLocation[] = [
     verificationStatus: "verified",
     faq: [
       {
-        question: "O que preciso levar para fazer o cadastro facial?",
-        answer: "É indispensável informar ou saber de cor o número do seu RA (Registro Acadêmico). Sem o RA não é possível consultar o sistema nem liberar o cadastro.",
+        question: "O que preciso informar para ser atendido?",
+        answer: "Tenha em mãos o número do seu RA (Registro Acadêmico). Ele é necessário para consultar o sistema, prestar atendimento e liberar o cadastro facial.",
+      },
+      {
+        question: "O Apoio ao Aluno atende por telefone ou WhatsApp?",
+        answer: "O atendimento ao estudante no balcão do pátio é presencial, por ordem de chegada. A entrevista não informou um canal remoto dedicado.",
       },
       {
         question: "Dúvidas de matrícula são resolvidas aqui?",
@@ -103,6 +107,7 @@ const verifiedLocations: CampusLocation[] = [
     openingHours: "Segunda a sexta-feira, das 08h às 20h (atenção: atendimento presencial encerra a partir do dia 15 de cada mês).",
     referencePoints: [
       "Térreo — em frente à Praça da Gratidão.",
+      "A entrada fica ao lado imediato da CAA. A recepção faz a triagem e há uma sala anexa para ProUni e FIES.",
       "Localizada imediatamente ao lado do Banco Santander e do início da rampa que segue reto pelo corredor.",
     ],
     services: [
@@ -121,6 +126,10 @@ const verifiedLocations: CampusLocation[] = [
     verificationStatus: "verified",
     faq: [
       {
+        question: "Onde devo ir para emitir o crachá ou formalizar minha primeira matrícula?",
+        answer: "Procure a Central de Matrícula, ao lado da CAA. A recepção direciona também para a sala de atendimento a ProUni e FIES.",
+      },
+      {
         question: "O setor funciona presencialmente o mês inteiro?",
         answer: "Não. O atendimento presencial da Central de Matrícula encerra suas atividades mensais a partir do dia 15 de cada mês.",
       },
@@ -132,7 +141,7 @@ const verifiedLocations: CampusLocation[] = [
   },
   {
     id: "central-atendimento",
-    name: "Central de Atendimento ao Estudante (CAA)",
+    name: "Central de Atendimento ao Aluno (CAA)",
     image: "/locais/central-atendimento.jpeg",
     imageAlt: "Entrada de vidro da Central de Atendimento ao Estudante (CAA)",
     category: "setores",
@@ -149,7 +158,7 @@ const verifiedLocations: CampusLocation[] = [
     openingHours: "Segunda a sexta-feira, das 8h às 17h. Sábados específicos (com agendamento prévio), das 8h às 13h.",
     referencePoints: [
       "Térreo, seguindo reto após o balcão do Apoio ao Aluno (à esquerda do corredor), próximo à Praça da Gratidão.",
-      "Ao lado do Banco Santander e da Central de Matrícula (o atendimento virtual funciona no 2º Andar).",
+      "Ao lado da Central de Matrícula, em frente à escadaria próxima à rampa principal.",
     ],
     services: [
       "Triagem e abertura de protocolos institucionais",
@@ -169,11 +178,15 @@ const verifiedLocations: CampusLocation[] = [
     faq: [
       {
         question: "Preciso agendar para ser atendido na CAA?",
-        answer: "Sim, o atendimento presencial ocorre por senhas ou agendamento prévio pelo link calendly.com/central-renascenca/atendimentodiversos.",
+        answer: "Durante a semana, há atendimento por senha ou agendamento em calendly.com/central-renascenca/atendimentodiversos. Nos sábados em que a Central abre, o agendamento é prévio.",
       },
       {
         question: "Quais serviços já são feitos direto no Portal do Aluno?",
-        answer: "Alteração de dados pessoais, envio de atividades complementares, entrega de TCC, estágio, kit formando, regime domiciliar, retificação de notas/faltas (gratuitos) e emissão de declarações, 2ª via de carteira ou histórico escolar.",
+        answer: "O Portal do Aluno reúne atividades complementares, entrega de TCC, inclusão de nome social, certificado de monitoria, solicitações de estágio, Kit Formando, regime domiciliar, retificação de notas e faltas, declarações, segunda via da carteira, histórico e ementas.",
+      },
+      {
+        question: "Posso retirar provas de semestres anteriores?",
+        answer: "Solicite a retirada na CAA. O relatório indica que avaliações já cadastradas de semestres anteriores podem levar mais tempo para ficar disponíveis.",
       },
     ],
   },
@@ -188,13 +201,13 @@ const verifiedLocations: CampusLocation[] = [
     floor: "Subsolo",
     plusCode: "689QGP68+9H",
     mapCoords: { x: 55, y: 56 },
-    openingHours: "Segunda a sexta-feira, das 8h às 21h30. Sábado, das 8h às 12h30.",
+    openingHours: "O relatório registra atendimento de segunda a sexta-feira, das 8h às 21h30, e sábado, das 8h às 12h30. As anotações trouxeram também um horário semanal divergente. Confirme antes de ir.",
     referencePoints: [
       "Subsolo — no meio da universidade, ao lado da entrada da quadra.",
       "Acesso descendo as escadas ao lado do Café CB.",
     ],
     services: [
-      "Empréstimo e devolução de livros físicos (prazo inicial de 10 dias, renovável até 50 dias)",
+      "Empréstimo, devolução e cadastro de senha da biblioteca",
       "Acesso a artigos e e-books pelo sistema Meu Pérgamo",
       "Agendamento de salas de estudo (períodos de 2 horas)",
       "Orientação com bibliotecária para pesquisas, artigos e TCC",
@@ -203,7 +216,7 @@ const verifiedLocations: CampusLocation[] = [
     directions: [
       "Vá até o centro do campus e localize o Café CB próximo à entrada da quadra.",
       "Desça as escadas ao lado do Café CB até o Subsolo para acessar a recepção da biblioteca.",
-      "Leve documento oficial com foto (físico ou digital — não é aceita foto tirada do documento).",
+      "Leve documento oficial com foto, físico ou digital. Uma foto do documento na galeria não é aceita.",
     ],
     keywords: ["biblioteca", "livro", "empréstimo", "sala de estudo", "pérgamo", "ebook", "nada consta", "tcc", "café cb", "subsolo"],
     area: "patio",
@@ -211,11 +224,19 @@ const verifiedLocations: CampusLocation[] = [
     faq: [
       {
         question: "Como funciona o agendamento das salas de estudo?",
-        answer: "Agende com pelo menos 1 hora de antecedência para blocos de 2 horas (8h–10h, 10h–12h, 12h–14h, 14h–16h, 16h–18h, 18h–20h ou 20h–21h30), apresentando documento com foto e sua senha de 6 caracteres.",
+        answer: "As salas de estudo funcionam em dias de semana. Agende com pelo menos uma hora de antecedência, escolha um período disponível e apresente documento com foto e a senha da biblioteca quando solicitada.",
       },
       {
         question: "Qual documento é aceito para empréstimo?",
         answer: "Documento oficial com foto ou documento digital oficial com foto. Fotografia comum do documento na galeria do celular não é aceita.",
+      },
+      {
+        question: "Como renovo um livro ou acesso e-books?",
+        answer: "Use o Meu Pérgamo no Portal do Aluno. A entrevista informa prazo inicial de 10 dias para livros físicos e até 50 dias com renovações, conforme as regras do acervo. E-books não seguem esse prazo de renovação.",
+      },
+      {
+        question: "Como funciona a senha da biblioteca?",
+        answer: "A senha tem seis caracteres, que podem ser letras, números ou ambos. A equipe de atendimento auxilia no cadastro. Ela pode ser solicitada para empréstimos e reservas.",
       },
     ],
   },
@@ -235,7 +256,7 @@ const verifiedLocations: CampusLocation[] = [
       "Térreo — mesmo espaço físico da Central de Atendimento ao Aluno (CAA), próximo à rampa principal.",
     ],
     services: [
-      "Emissão de boletos e declarações financeiras (via Portal do Aluno)",
+      "Emissão de boletos, histórico, quitação anual de débitos e informe de rendimentos pelo Portal do Aluno",
       "Concessão de bolsa (Convênio/Portaria), PRAVALER e aditamento FIES",
       "Abono de multa da biblioteca e regularização financeira",
       "Alteração de contratante/responsável financeiro",
@@ -260,15 +281,19 @@ const verifiedLocations: CampusLocation[] = [
         question: "Consigo renegociar parcelas antigas no balcão?",
         answer: "Não. Parcelas antigas em atraso são terceirizadas e devem ser negociadas diretamente com a assessoria Cobrafix.",
       },
+      {
+        question: "Onde encontro a quitação anual e o informe de rendimentos?",
+        answer: "Consulte a aba Relatórios do Portal do Aluno. Se precisar abrir um chamado, escolha a categoria que corresponde à demanda.",
+      },
     ],
   },
   {
     id: "coordenacoes",
-    name: "Coordenação de Curso / Estágio",
+    name: "Secretaria da Coordenação e Coordenação de Curso",
     category: "setores",
     description:
-      "Localizadas no 1º Andar (junto à Central de Estágio), atendem estudantes matriculados em demandas acadêmicas: TCC, atividades complementares, reingresso, regimes especiais e estágios.",
-    location: "1º Andar · Corredores das Coordenações (direita/esquerda) e Central de Estágio",
+      "A secretaria e as coordenações atendem estudantes matriculados com demandas acadêmicas ou dirigidas ao coordenador. A Central de Estágio cuida dos trâmites administrativos dos estágios.",
+    location: "1º Andar · Corredores das Coordenações",
     building: "Prédio Principal",
     floor: "1º Andar",
     plusCode: "689QGP68+FP",
@@ -282,7 +307,7 @@ const verifiedLocations: CampusLocation[] = [
       "Validação de horas de Atividades Complementares (ex.: 80h ADS; 160h Eng. Software/Ciência da Computação)",
       "Processos de Reingresso, Regime Domiciliar (atestado >= 7 dias) e Regime Especial",
       "Esclarecimento sobre Kit Formando (documentação para diploma) e Colação de Grau",
-      "Trâmites de Estágio Obrigatório e Extracurricular na Central de Estágio (1º Andar)",
+      "Orientação no primeiro acesso ao Portal do Aluno e aos ambientes virtuais de aprendizagem (AVA)",
     ],
     directions: [
       "Suba até o 1º Andar e siga pelos corredores das coordenações (primeira/segunda à direita ou à esquerda, conforme o curso).",
@@ -300,7 +325,29 @@ const verifiedLocations: CampusLocation[] = [
         question: "O que é o Kit Formando?",
         answer: "É a documentação obrigatória digitalizada que deve ser entregue no portal para emissão do diploma digital (não é o pacote festivo de formatura).",
       },
+      {
+        question: "Quais demandas são atendidas na Secretaria da Coordenação?",
+        answer: "O atendimento presencial exige matrícula ativa e uma questão acadêmica ou dirigida ao coordenador. Para ingresso, procure a Central de Matrícula. Para provas e questões financeiras presenciais, procure a CAA.",
+      },
+      {
+        question: "Por onde solicito regime domiciliar?",
+        answer: "Em afastamentos de pelo menos sete dias, o relatório orienta a abrir um protocolo no Portal do Aluno e anexar o atestado. A coordenação articula com os professores as atividades e avaliações.",
+      },
     ],
+  },
+  {
+    id: "estagio",
+    name: "Central de Estágio",
+    category: "setores",
+    description: "Cuida dos trâmites administrativos dos estágios obrigatórios e extracurriculares.",
+    building: "Prédio Principal",
+    floor: "1º Andar",
+    location: "1º Andar · Pavimento das Coordenações",
+    services: ["Contratos, convênios e seguros de estágio", "Recebimento de relatórios e validação de documentos de estágio"],
+    directions: ["Procure primeiro a Central de Estágio para iniciar a tramitação de documentos."],
+    keywords: ["estágio", "estagio obrigatorio", "estagio extracurricular", "seguro de estágio", "relatório de estágio", "convênio de estágio"],
+    area: "patio",
+    verificationStatus: "verified",
   },
   {
     id: "nadd",
@@ -328,6 +375,12 @@ const verifiedLocations: CampusLocation[] = [
     keywords: ["nadd", "nad", "psicológico", "psicologia", "acolhimento", "saúde mental", "pedagógico", "nivelamento", "português", "matemática", "1º andar"],
     area: "patio",
     verificationStatus: "verified",
+    faq: [
+      {
+        question: "Quem pode procurar o NADD?",
+        answer: "O Núcleo presta apoio a estudantes e professores. O ramal e o e-mail do setor ficaram pendentes de confirmação na reunião de 28/10/2026.",
+      },
+    ],
   },
   {
     id: "achados-perdidos",
@@ -652,7 +705,8 @@ export const serviceAssociations = [
   { locationId: "central-atendimento", phrases: ["protocolo", "prova", "avaliação", "agendamento"], verified: true },
   { locationId: "biblioteca", phrases: ["livro", "empréstimo", "sala de estudo", "nada consta"], verified: true },
   { locationId: "financeiro", phrases: ["boleto", "mensalidade", "desconto", "cobrafix"], verified: true },
-  { locationId: "coordenacoes", phrases: ["tcc", "horas complementares", "reingresso", "estágio"], verified: true },
+  { locationId: "coordenacoes", phrases: ["tcc", "horas complementares", "reingresso", "regime domiciliar", "kit formando"], verified: true },
+  { locationId: "estagio", phrases: ["estágio", "seguro de estágio", "relatório de estágio", "contrato de estágio"], verified: true },
   { locationId: "nadd", phrases: ["apoio psicológico", "nivelamento", "apoio pedagógico"], verified: true },
   { locationId: "achados-perdidos", phrases: ["objeto perdido", "segurança patrimonial"], verified: true },
   { locationId: "emergencia", phrases: ["primeiros socorros", "bombeiro", "urgência"], verified: true },

@@ -5,7 +5,7 @@ import { faq } from "@/data/faq";
 export const metadata = { title: "Guia do calouro" };
 
 export default function Guide() {
-  return <div className="wrap page">
+  return <div className="wrap page guide-page">
     <PageIntro title="Guia do calouro">O essencial para os primeiros dias no campus.</PageIntro>
     <div className="faq-list">
       <Accordion title="Primeiros dias de aula">

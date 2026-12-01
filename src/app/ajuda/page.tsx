@@ -10,7 +10,7 @@ export default async function Help({ searchParams }: { searchParams: Promise<{ l
   const { local } = await searchParams;
   const locations = getLocations().map(({ id, name }) => ({ id, name }));
   const selected = typeof local === "string" && locations.some(({ id }) => id === local) ? local : "";
-  return <div className="wrap page">
+  return <div className="wrap page help-page">
     <PageIntro title="Central de ajuda">Saiba como usar o guia e relate informações que precisam de revisão.</PageIntro>
     <div className="detail-grid guide-grid">
       <section className="panel info"><h2>Dicas de localização</h2>

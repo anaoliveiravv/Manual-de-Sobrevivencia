@@ -112,7 +112,7 @@ export function FloorMap({ locations, selectedId, destinationId, destinationName
   }
 
   function renderPlan(zoom: number) {
-    return <div className="floor-map-plan" style={{ width: `${zoom * 100}%`, maxWidth: `${zoom * 30}rem` }}>
+    return <div className="floor-map-plan" style={{ width: `${zoom * 100}%`, maxWidth: `calc(${zoom} * var(--floor-plan-width, 30rem))` }}>
       <Image src={floorMapImage} alt="" fill sizes="(max-width: 32rem) 100vw, 650px" />
       {next ? <svg className="floor-map-overlay" viewBox={viewBox} aria-hidden="true">
         <polyline className="floor-route-outline" points={line} />

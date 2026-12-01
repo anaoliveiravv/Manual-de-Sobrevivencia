@@ -31,7 +31,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Param
   if (floor) applied.set("andar", floor);
   const returnTo = applied.size ? `/buscar?${applied}` : "/buscar";
 
-  return <div className="wrap page">
+  return <div className="wrap page search-page">
     <PageIntro title="Buscar locais" />
     <SearchForm key={returnTo} action="/buscar" query={query}>
       <div className="search-filters">

@@ -4,7 +4,8 @@ import { BottomNav } from "@/components/bottom-nav";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "Manual de Sobrevivência CEUMA", template: "%s | Manual CEUMA" },
+  title: { default: "Ceuma Maps", template: "%s | Ceuma Maps" },
+  applicationName: "Ceuma Maps",
   description: "Guia de orientação universitária do campus Renascença, em São Luís.",
 };
 

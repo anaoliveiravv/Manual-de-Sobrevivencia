@@ -13,7 +13,7 @@ export default async function Directory({ searchParams }: { searchParams: Promis
   const matches = query ? new Set(matchService(query)) : null;
   const results = matches ? departments.filter(({ id }) => matches.has(id)) : departments;
 
-  return <div className="wrap page">
+  return <div className="wrap page directory-page">
     <PageIntro title="Diretório de setores">Encontre o atendimento administrativo ou acadêmico de que você precisa.</PageIntro>
     <section id="servicos" className="panel info service-search">
       <h2>O que você precisa resolver?</h2>

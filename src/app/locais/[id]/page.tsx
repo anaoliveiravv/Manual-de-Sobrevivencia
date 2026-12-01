@@ -27,7 +27,7 @@ export default async function LocationPage({ params, searchParams }: Props) {
   const references = location.verificationStatus === "verified" ? location.referencePoints : undefined;
   const directions = location.verificationStatus === "verified" ? location.directions : undefined;
 
-  return <div className="wrap page">
+  return <div className="wrap page location-page">
     <Link className="text-link back-link" href={back}><ArrowLeft size={17} aria-hidden="true" /> {fromMap ? "Voltar ao mapa" : "Voltar à busca"}</Link>
     <div className="page-intro detail-intro">
       <h1>{location.name}</h1>
