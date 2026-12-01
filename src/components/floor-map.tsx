@@ -33,40 +33,26 @@ export function walkingHeading(from: TerreoPoint, to: TerreoPoint) {
   return Math.atan2(to.y - from.y, to.x - from.x) * 180 / Math.PI;
 }
 
-function startWalkAnimation(motion: SVGElement | null) {
-  (motion as SVGAnimateMotionElement | null)?.beginElement?.();
-}
-
 type Props = {
   locations: CampusLocation[];
   selectedId?: string;
-  destinationId: string;
-  points: TerreoPoint[];
-  example: boolean;
+  destinationId?: string;
+  points?: TerreoPoint[];
   position: WalkingPosition | null;
-  followRoute: boolean;
-  onSelect: (location: CampusLocation) => void;
+  onSelect: (id: string) => void;
 };
 
-export function FloorMap({ locations, selectedId, destinationId, points, example, position, followRoute, onSelect }: Props) {
+export function FloorMap({ locations, selectedId, destinationId, points, position, onSelect }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [expanded, setExpanded] = useState(false);
   const [zoom, setZoom] = useState(1);
-  const [walk, setWalk] = useState({ path: "", run: 0, expanded: false });
-  const start = points[0];
-  const next = points[1];
-  const end = points.at(-1);
+  const next = points?.[1];
+  const end = points?.at(-1);
   const viewBox = `${mapBounds.x} ${mapBounds.y} ${mapBounds.width} ${mapBounds.height}`;
-  const line = points.map(({ x, y }) => `${x},${y}`).join(" ");
-  const path = line ? `M ${line}` : "";
-  const marker = position ?? start;
-  const direction = start && next && (!position || followRoute) ? walkingHeading(start, next) : position?.heading ?? -90;
-  const canSimulate = points.length > 1 && !position;
-  const routeStatus = position ? "Posição aproximada pelo GPS" : example ? "Percurso ilustrativo" : start ? "Rota selecionada" : "Planta esquemática";
-
-  function simulate(isExpanded: boolean) {
-    setWalk((current) => ({ path, run: current.run + 1, expanded: isExpanded }));
-  }
+  const line = points?.map(({ x, y }) => `${x},${y}`).join(" ");
+  const destination = locations.find(({ id }) => id === destinationId);
+  const routeStatus = destination ? `Destino: ${destination.name}`
+    : position ? "Posição aproximada pelo GPS" : "Planta do térreo";
 
   function openMap() {
     setZoom(1);
@@ -75,11 +61,9 @@ export function FloorMap({ locations, selectedId, destinationId, points, example
   }
 
   function renderPlan(isExpanded: boolean) {
-    const playing = canSimulate && walk.path === path && walk.expanded === isExpanded;
-
     return <div className="floor-map-plan" style={isExpanded ? { width: `${zoom * 100}%`, maxWidth: `${zoom * 26}rem` } : undefined}>
       <Image src={floorMapImage} alt="" fill sizes="(max-width: 32rem) 100vw, 650px" />
-      {start && end && next ? <svg className="floor-map-overlay" viewBox={viewBox} aria-hidden="true">
+      {end && next ? <svg className="floor-map-overlay" viewBox={viewBox} aria-hidden="true">
         <polyline className="floor-route-outline" points={line} />
         <polyline className="floor-route-line" points={line} />
         <circle className="floor-route-end" cx={end.x} cy={end.y} r="8" />
@@ -97,26 +81,14 @@ export function FloorMap({ locations, selectedId, destinationId, points, example
           aria-current={selectedId === location.id ? "true" : undefined}
           aria-label={`Selecionar ${location.name}`}
           title={location.name}
-          onClick={() => onSelect(location)}
+          onClick={() => onSelect(location.id)}
         >{blockLabels[location.id] ?? location.name}</button>;
       })}
-      {marker ? <svg className="floor-map-overlay floor-position-overlay" viewBox={viewBox} aria-hidden="true">
-        <g transform={`translate(${marker.x} ${marker.y}) rotate(${direction})`} className={playing ? "floor-position-idle is-playing" : "floor-position-idle"}>
+      {position ? <svg className="floor-map-overlay floor-position-overlay" viewBox={viewBox} aria-hidden="true">
+        <g className="floor-position-marker" style={{ transform: `translate(${position.x}px, ${position.y}px)` }}>
           <circle r="15" className="floor-position-halo" />
-          <path d="M13 0 -9 -9 -5 0 -9 9Z" className="floor-position-arrow" />
+          <path d="M13 0 -9 -9 -5 0 -9 9Z" className="floor-position-arrow" transform={`rotate(${position.heading})`} />
         </g>
-        {playing ? <g className="floor-position-moving" key={walk.run}>
-          <circle r="15" className="floor-position-halo" />
-          <path d="M13 0 -9 -9 -5 0 -9 9Z" className="floor-position-arrow" />
-          <animateMotion
-            path={path}
-            rotate="auto"
-            dur="8s"
-            begin="indefinite"
-            fill="freeze"
-            ref={startWalkAnimation}
-          />
-        </g> : null}
       </svg> : null}
       {!locations.length ? <p className="floor-map-empty">Nenhum local neste prédio e andar.</p> : null}
     </div>;
@@ -124,16 +96,13 @@ export function FloorMap({ locations, selectedId, destinationId, points, example
 
   return <div className="floor-map">
     <div className="floor-map-toolbar">
-      <span className="floor-map-status">{routeStatus}</span>
+      <span className="floor-map-status" role="status">{routeStatus}</span>
       <button type="button" className="secondary" onClick={openMap}><Maximize2 size={17} aria-hidden="true" /> Ampliar mapa</button>
     </div>
     <div className="floor-map-preview" role="group" aria-label="Prévia da planta interna do térreo">{renderPlan(false)}</div>
-    {canSimulate ? <div className="floor-map-footer">
-      <button type="button" className="secondary floor-simulate" onClick={() => simulate(false)}>Simular caminhada</button>
-    </div> : null}
     <dialog className="floor-map-dialog" ref={dialog} aria-labelledby="floor-map-dialog-title" onClose={() => setExpanded(false)}>
       <div className="floor-map-dialog-header">
-        <div><h2 id="floor-map-dialog-title">Planta do térreo</h2><p>{routeStatus}</p></div>
+        <div><h2 id="floor-map-dialog-title">Planta do térreo</h2><p role="status">{routeStatus}</p></div>
         <button type="button" className="secondary floor-map-icon" aria-label="Fechar mapa" onClick={() => dialog.current?.close()}>
           <X size={21} aria-hidden="true" />
         </button>
@@ -151,7 +120,6 @@ export function FloorMap({ locations, selectedId, destinationId, points, example
             <Plus size={19} aria-hidden="true" />
           </button>
         </div>
-        {canSimulate ? <button type="button" className="secondary floor-simulate" onClick={() => simulate(true)}>Simular caminhada</button> : null}
       </div>
     </dialog>
   </div>;

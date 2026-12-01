@@ -12,16 +12,18 @@ export function Status({ status }: { status: CampusLocation["verificationStatus"
   return <span className={"status " + status}>{names[status]}</span>;
 }
 
-export function LocationList({ locations, from }: { locations: CampusLocation[]; from?: string }) {
+export function LocationList({ locations, from, namesOnly = false }: { locations: CampusLocation[]; from?: string; namesOnly?: boolean }) {
   return <ul className="location-list">{locations.map((location) => {
-    const address = getLocationAddress(location);
+    const address = namesOnly ? "" : getLocationAddress(location);
     const href = from ? { pathname: `/locais/${location.id}`, query: { voltar: from } } : `/locais/${location.id}`;
     return <li key={location.id}>
       <Link href={href} className="location-row">
         <span>
           <strong>{location.name}</strong>
-          <small>{categories[location.category]}{address ? ` · ${address}` : ""}</small>
-          {location.verificationStatus !== "verified" ? <Status status={location.verificationStatus} /> : null}
+          {namesOnly ? null : <>
+            <small>{categories[location.category]}{address ? ` · ${address}` : ""}</small>
+            {location.verificationStatus !== "verified" ? <Status status={location.verificationStatus} /> : null}
+          </>}
         </span>
         <ChevronRight size={20} aria-hidden="true" />
       </Link>

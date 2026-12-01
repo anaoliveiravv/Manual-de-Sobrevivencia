@@ -21,13 +21,14 @@ export default async function LocationPage({ params, searchParams }: Props) {
   const location = getLocation(id);
   if (!location) notFound();
 
-  const back = typeof voltar === "string" && voltar.startsWith("/buscar?") ? voltar : "/buscar";
+  const fromMap = typeof voltar === "string" && (voltar === "/mapa" || voltar.startsWith("/mapa?"));
+  const back = fromMap || (typeof voltar === "string" && voltar.startsWith("/buscar?")) ? voltar : "/buscar";
   const address = getLocationAddress(location);
   const references = location.verificationStatus === "verified" ? location.referencePoints : undefined;
   const directions = location.verificationStatus === "verified" ? location.directions : undefined;
 
   return <div className="wrap page">
-    <Link className="text-link back-link" href={back}><ArrowLeft size={17} aria-hidden="true" /> Voltar à busca</Link>
+    <Link className="text-link back-link" href={back}><ArrowLeft size={17} aria-hidden="true" /> {fromMap ? "Voltar ao mapa" : "Voltar à busca"}</Link>
     <div className="page-intro detail-intro">
       <h1>{location.name}</h1>
       <p>{location.description}</p>

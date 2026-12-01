@@ -48,7 +48,7 @@ export default function Home() {
         <h2 id="useful-title">Locais úteis</h2>
         <Link href="/buscar" className="text-link">Ver todos <ArrowRight size={16} aria-hidden="true" /></Link>
       </div>
-      <LocationList locations={getFeaturedLocations().slice(0, 3)} />
+      <LocationList locations={getFeaturedLocations().slice(0, 3)} namesOnly />
     </section>
   </div>;
 }

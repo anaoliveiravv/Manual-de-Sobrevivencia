@@ -51,7 +51,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Param
         <h2 id="results-title">{results.length === 1 ? "1 local encontrado" : `${results.length} locais encontrados`}</h2>
         {applied.size ? <Link href="/buscar" className="text-link">Limpar</Link> : null}
       </div>
-      {results.length ? <LocationList locations={results} from={returnTo} />
+      {results.length ? <LocationList locations={results} from={returnTo} namesOnly />
         : <EmptyState>Tente outro nome, como “RH” ou “matrícula”.</EmptyState>}
     </section>
     <Link href="/setores" className="text-link">Procurar por serviço</Link>

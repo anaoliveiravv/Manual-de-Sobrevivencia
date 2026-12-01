@@ -1,98 +1,45 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useSearchParams } from "next/navigation";
+import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
-import { Copy, MapPin, LocateFixed, Route } from "lucide-react";
+import { ChevronDown, LocateFixed } from "lucide-react";
 import { FloorMap, walkingHeading, type WalkingPosition } from "@/components/floor-map";
 import type { CampusLocation } from "@/data/catalog";
-import { decodePlusCode, encodePlusCode } from "@/lib/plus-code";
+import { LocationList } from "@/components/ui";
 import {
   calculateTerreoRoute,
   CURRENT_LOCATION_ID,
   projectGpsToTerreoSvg,
 } from "@/lib/terreo-routing";
 
-const buildings = ["Todos", "Pátio Principal", "Prédio I", "Prédio II", "Prédio III", "Prédio IV", "Prédio V"];
-const floors = ["Todos", "Subsolo", "Térreo", "Sobreloja", "1º Andar", "2º Andar", "3º Andar", "4º Andar", "5º Andar"];
-const exampleOrigin = "entrada-rua";
-const exampleDestination = "sala-cix";
-const examplePoints = calculateTerreoRoute(exampleOrigin, exampleDestination, [])?.points ?? [];
+const defaultOrigin = "entrada-rua";
 
 type Props = {
   locations: CampusLocation[];
-  selectedId?: string;
+  children: ReactNode;
 };
 
-export function CampusMap({ locations, selectedId }: Props) {
-  const router = useRouter();
-  const [building, setBuilding] = useState("Todos");
-  const [floor, setFloor] = useState("Todos");
-  const [userPlusCode, setUserPlusCode] = useState("");
-  const [feedback, setFeedback] = useState("");
-  const [locating, setLocating] = useState(false);
+export function CampusMap({ locations, children }: Props) {
+  const searchParams = useSearchParams();
   const [routeOrigin, setRouteOrigin] = useState("");
-  const [routeDestination, setRouteDestination] = useState("");
   const [isTracking, setIsTracking] = useState(false);
   const [userSvgPos, setUserSvgPos] = useState<WalkingPosition | null>(null);
   const [trackingWarning, setTrackingWarning] = useState("");
   const watchId = useRef<number | null>(null);
+  const selectedId = searchParams.get("local");
   const selected = locations.find(({ id }) => id === selectedId);
-  const floorLocations = locations.filter((location) =>
-    location.svgPinId &&
-    location.svgCoords &&
-    (building === "Todos" || location.building === building) &&
-    (floor === "Todos" || location.floor === floor),
-  );
-  const activeRoute = routeOrigin && routeDestination
-    ? calculateTerreoRoute(routeOrigin, routeDestination, floorLocations, userSvgPos)
-    : null;
-  const showExample = !routeOrigin && !routeDestination && !isTracking &&
-    floorLocations.some(({ id }) => id === exampleOrigin) &&
-    floorLocations.some(({ id }) => id === exampleDestination);
-  const routeOriginName = routeOrigin === CURRENT_LOCATION_ID
-    ? "Minha localização atual"
-    : floorLocations.find(({ id }) => id === routeOrigin)?.name ?? "Origem";
-  const routeDestinationName = floorLocations.find(({ id }) => id === routeDestination)?.name ?? "Destino";
+  const floorLocations = locations.filter(({ svgPinId, svgCoords }) => svgPinId && svgCoords);
+  const destination = selected?.svgPinId && selected.svgCoords ? selected : undefined;
+  const origin = routeOrigin || defaultOrigin;
+  const activeRoute = destination ? calculateTerreoRoute(origin, destination.id, floorLocations, userSvgPos) : null;
+  const returnTo = searchParams.size ? `/mapa?${searchParams}` : "/mapa";
 
-  function selectLocation(location: CampusLocation) {
-    const params = new URLSearchParams(window.location.search);
-    params.set("local", location.id);
-    router.replace(`/mapa?${params.toString()}`, { scroll: false });
-    if (location.svgCoords && floorLocations.some(({ id }) => id === location.id) && routeOrigin && !routeDestination) {
-      setRouteDestination(location.id);
-    }
-  }
-
-  async function copyPlusCode() {
-    if (!selected?.plusCode) return;
-    try {
-      await navigator.clipboard.writeText(selected.plusCode);
-      setFeedback("Plus Code copiado.");
-    } catch {
-      setFeedback("Não foi possível copiar o Plus Code neste navegador.");
-    }
-  }
-
-  function locateUser() {
-    if (!navigator.geolocation) {
-      setFeedback("Este navegador não disponibiliza localização.");
-      return;
-    }
-    setLocating(true);
-    setFeedback("");
-    navigator.geolocation.getCurrentPosition(
-      ({ coords }) => {
-        setUserPlusCode(encodePlusCode(coords.latitude, coords.longitude));
-        setLocating(false);
-      },
-      () => {
-        setFeedback("Não foi possível obter sua localização. Verifique a permissão do navegador.");
-        setLocating(false);
-      },
-      { enableHighAccuracy: true, timeout: 10000 },
-    );
+  function selectLocation(id: string) {
+    const url = new URL(window.location.href);
+    if (id) url.searchParams.set("local", id);
+    else url.searchParams.delete("local");
+    window.history.replaceState(null, "", url);
   }
 
   function stopTracking() {
@@ -112,11 +59,9 @@ export function CampusMap({ locations, selectedId }: Props) {
       return;
     }
     setTrackingWarning("Aguardando sinal GPS...");
-    if (!routeOrigin) setRouteOrigin(CURRENT_LOCATION_ID);
     try {
       watchId.current = navigator.geolocation.watchPosition(
         ({ coords }) => {
-          setUserPlusCode(encodePlusCode(coords.latitude, coords.longitude));
           const position = projectGpsToTerreoSvg(coords.latitude, coords.longitude);
           setUserSvgPos((previous) => {
             if (!position) return null;
@@ -137,9 +82,11 @@ export function CampusMap({ locations, selectedId }: Props) {
         },
         { enableHighAccuracy: true, maximumAge: 1000, timeout: 10000 },
       );
+      setRouteOrigin(CURRENT_LOCATION_ID);
       setIsTracking(true);
     } catch {
       watchId.current = null;
+      setRouteOrigin((current) => current === CURRENT_LOCATION_ID ? "" : current);
       setTrackingWarning("Não foi possível iniciar o rastreamento de localização.");
     }
   }
@@ -153,139 +100,46 @@ export function CampusMap({ locations, selectedId }: Props) {
     if (watchId.current !== null) navigator.geolocation?.clearWatch(watchId.current);
   }, []);
 
-  const userArea = userPlusCode ? decodePlusCode(userPlusCode) : undefined;
-
-  return <div className="campus-map">
-    <section className="campus-map-section" aria-labelledby="floor-map-title">
-      <div className="campus-map-heading">
-        <h2 id="floor-map-title">Navegação interativa · Térreo</h2>
-        <p>Trace uma rota entre os espaços ou acompanhe sua posição em tempo real.</p>
-      </div>
-      <div className="campus-map-filters">
-        <label className="field">
-          Prédio
-          <select value={building} onChange={(event) => setBuilding(event.target.value)} aria-label="Filtrar por prédio">
-            {buildings.map((item) => <option key={item}>{item}</option>)}
-          </select>
-        </label>
-        <label className="field">
-          Andar
-          <select value={floor} onChange={(event) => setFloor(event.target.value)} aria-label="Filtrar por andar">
-            {floors.map((item) => <option key={item}>{item}</option>)}
-          </select>
-        </label>
-      </div>
-      <div className="route-planner">
-        <label className="field">
-          Origem
-          <select value={routeOrigin} onChange={(event) => setRouteOrigin(event.target.value)} aria-label="Origem da rota">
-            <option value="">Selecione a origem...</option>
-            {isTracking ? <option value={CURRENT_LOCATION_ID}>Minha localização atual</option> : null}
-            {floorLocations.map((location) => <option key={location.id} value={location.id}>{location.name}</option>)}
-          </select>
-        </label>
-        <label className="field">
-          Destino
-          <select value={routeDestination} onChange={(event) => setRouteDestination(event.target.value)} aria-label="Destino da rota">
-            <option value="">Selecione o destino...</option>
-            {floorLocations.map((location) => <option key={location.id} value={location.id}>{location.name}</option>)}
-          </select>
-        </label>
-        <div className="route-planner-actions">
-          <button type="button" className="secondary" onClick={toggleTracking}>
-            <LocateFixed size={17} aria-hidden="true" />
-            {isTracking ? "Parar rastreamento" : "Acompanhar minha posição"}
-          </button>
-          {routeDestination ? <button
-            type="button"
-            className="secondary"
-            onClick={() => {
-              setRouteOrigin("");
-              setRouteDestination("");
-              setTrackingWarning("");
-            }}
-          >Limpar rota</button> : null}
+  return <section className="campus-map-section" aria-label="Planta do térreo">
+    <div className="map-frame">
+      <details className="map-options">
+        <summary>Busca e opções de rota <ChevronDown size={17} aria-hidden="true" /></summary>
+        {children}
+        <div className="route-planner">
+          <label className="field">Origem
+            <select value={origin} onChange={(event) => setRouteOrigin(event.target.value)} aria-label="Origem da rota">
+              {isTracking ? <option value={CURRENT_LOCATION_ID}>Minha localização atual</option> : null}
+              {floorLocations.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
+            </select>
+          </label>
+          <label className="field">Destino
+            <select value={destination?.id ?? ""} onChange={(event) => selectLocation(event.target.value)} aria-label="Destino da rota">
+              <option value="">Selecione o destino</option>
+              {floorLocations.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
+            </select>
+          </label>
+          <div className="route-planner-actions">
+            <button type="button" className="secondary" onClick={toggleTracking}>
+              <LocateFixed size={17} aria-hidden="true" />
+              {isTracking ? "Parar rastreamento" : "Acompanhar minha posição"}
+            </button>
+            {selected ? <button type="button" className="secondary" onClick={() => selectLocation("")}>Limpar destino</button> : null}
+          </div>
+          {trackingWarning ? <p className="tracking-warning" role="status">{trackingWarning}</p> : null}
         </div>
-        {trackingWarning ? <p className="tracking-warning" role="status">{trackingWarning}</p> : null}
-      </div>
-      <div className="floor-map-legend" aria-label="Legenda das cores dos pinos">
-        <span><i className="legend-entrance" />Entradas do campus</span>
-        <span><i className="legend-sector" />Setores principais</span>
-        <span><i className="legend-reference" />Pontos de referência e serviços</span>
-        <span><i className="legend-bathroom" />Banheiros</span>
-      </div>
+        {activeRoute ? <ol className="map-route-steps">
+          {activeRoute.steps.map((step) => <li key={step}>{step}</li>)}
+        </ol> : null}
+      </details>
       <FloorMap
         locations={floorLocations}
-        selectedId={selectedId}
-        destinationId={showExample ? exampleDestination : routeDestination}
-        points={activeRoute?.points ?? (showExample ? examplePoints : [])}
-        example={showExample}
+        selectedId={selected?.id}
+        destinationId={destination?.id}
+        points={activeRoute?.points}
         position={isTracking ? userSvgPos : null}
-        followRoute={routeOrigin === CURRENT_LOCATION_ID}
         onSelect={selectLocation}
       />
-      {activeRoute ? <section className="route-summary" aria-labelledby="route-summary-title">
-        <h3 id="route-summary-title">Rota: {routeOriginName} → {routeDestinationName}</h3>
-        {activeRoute.waypoints.length ? <p><strong>Pontos de referência:</strong> {activeRoute.waypoints.map(({ name }) => name).join(" · ")}</p> : null}
-        <ol>{activeRoute.steps.map((step, index) => <li key={`${index}-${step}`}>{step}</li>)}</ol>
-      </section> : null}
-      {selected ? <div className="campus-map-code map-location-detail">
-        <div>
-          <strong>{selected.name}</strong>
-          {selected.image ? <div className="location-photo-frame">
-            <Image
-              src={selected.image}
-              alt={selected.imageAlt ?? selected.name}
-              fill
-              sizes="(max-width: 46rem) 100vw, 46rem"
-              className="location-photo"
-            />
-          </div> : null}
-          {selected.svgPinType === "entrance" ? <>
-            <span>Plus Code aproximado da entrada</span>
-            <code>{selected.plusCode ?? "Plus Code indisponível"}</code>
-            {selected.directions?.map((direction) => <p key={direction}>{direction}</p>)}
-          </> : <>
-            <p>{selected.description}</p>
-            {selected.location ? <p><strong>Localização:</strong> {selected.location}</p> : null}
-            {selected.svgPinType === "sector" ? <>
-              {selected.openingHours ? <p><strong>Horário:</strong> {selected.openingHours}</p> : null}
-              {selected.services?.length ? <div><strong>Serviços</strong><ul>{selected.services.map((service) => <li key={service}>{service}</li>)}</ul></div> : null}
-              {selected.directions?.length ? <div><strong>Como chegar</strong><ul>{selected.directions.map((direction) => <li key={direction}>{direction}</li>)}</ul></div> : null}
-            </> : null}
-          </>}
-        </div>
-        <div className="campus-map-actions">
-          {selected.plusCode ? <button type="button" className="secondary" onClick={copyPlusCode}>
-            <Copy size={17} aria-hidden="true" /> Copiar Plus Code
-          </button> : null}
-          {floorLocations.some(({ id }) => id === selected.id) ? <button
-            type="button"
-            className="secondary"
-            onClick={() => setRouteDestination(selected.id)}
-          >
-            <Route size={17} aria-hidden="true" /> Traçar rota até aqui
-          </button> : null}
-          <button type="button" className="secondary" onClick={locateUser} disabled={locating}>
-            <LocateFixed size={17} aria-hidden="true" /> {locating ? "Localizando…" : "Minha localização (Plus Code)"}
-          </button>
-          {selected.svgPinType === "sector" ? <Link className="secondary" href={`/locais/${selected.id}`}>
-            <MapPin size={17} aria-hidden="true" /> Ver detalhes do local
-          </Link> : null}
-        </div>
-        {userPlusCode ? <p className="user-plus-code" aria-live="polite">
-          Sua localização aproximada: <code>{userPlusCode}</code>
-          {userArea ? <small>Área: {userArea.latitude.toFixed(5)}, {userArea.longitude.toFixed(5)}</small> : null}
-        </p> : null}
-        {feedback ? <p className="map-feedback" role="status">{feedback}</p> : null}
-      </div> : null}
-      {!selected ? <div className="campus-map-actions">
-        <button type="button" className="secondary" onClick={locateUser} disabled={locating}>
-          <LocateFixed size={17} aria-hidden="true" /> {locating ? "Localizando…" : "Minha localização (Plus Code)"}
-        </button>
-        {userPlusCode ? <p className="user-plus-code" aria-live="polite">Sua localização aproximada: <code>{userPlusCode}</code></p> : null}
-        {feedback ? <p className="map-feedback" role="status">{feedback}</p> : null}
-      </div> : null}
-    </section>
-  </div>;
+    </div>
+    {selected ? <div className="map-place-card"><LocationList locations={[selected]} from={returnTo} namesOnly /></div> : null}
+  </section>;
 }
