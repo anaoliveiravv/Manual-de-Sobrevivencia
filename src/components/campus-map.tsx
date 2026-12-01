@@ -1,12 +1,13 @@
 "use client";
 
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, LocateFixed } from "lucide-react";
+import { ChevronRight, LocateFixed, Route } from "lucide-react";
 import { FloorMap, walkingHeading, type WalkingPosition } from "@/components/floor-map";
-import type { CampusLocation } from "@/data/catalog";
-import { LocationList } from "@/components/ui";
+import { getLocationAddress, type CampusLocation } from "@/data/catalog";
+import { getTerreoAccess, terreoPlaces } from "@/data/terreo-map";
 import {
   calculateTerreoRoute,
   CURRENT_LOCATION_ID,
@@ -27,12 +28,17 @@ export function CampusMap({ locations, children }: Props) {
   const [userSvgPos, setUserSvgPos] = useState<WalkingPosition | null>(null);
   const [trackingWarning, setTrackingWarning] = useState("");
   const watchId = useRef<number | null>(null);
+  const instructions = useRef<HTMLDetailsElement>(null);
   const selectedId = searchParams.get("local");
   const selected = locations.find(({ id }) => id === selectedId);
-  const floorLocations = locations.filter(({ svgPinId, svgCoords }) => svgPinId && svgCoords);
-  const destination = selected?.svgPinId && selected.svgCoords ? selected : undefined;
+  const floorLocations = locations.filter(({ id }) => terreoPlaces[id]);
+  const routeLocations = locations.filter(({ id }) => getTerreoAccess(id));
+  const destination = selected && getTerreoAccess(selected.id) ? selected : undefined;
   const origin = routeOrigin || defaultOrigin;
-  const activeRoute = destination ? calculateTerreoRoute(origin, destination.id, floorLocations, userSvgPos) : null;
+  const activeRoute = destination ? calculateTerreoRoute(origin, destination.id, routeLocations, userSvgPos) : null;
+  const routeMessage = destination?.id === origin ? "Este local já é a origem da rota."
+    : destination && origin === CURRENT_LOCATION_ID && !userSvgPos ? "Aguardando uma posição válida. Você também pode selecionar a origem manualmente."
+      : "Não há um percurso cadastrado para este local.";
   const returnTo = searchParams.size ? `/mapa?${searchParams}` : "/mapa";
 
   function selectLocation(id: string) {
@@ -96,14 +102,22 @@ export function CampusMap({ locations, children }: Props) {
     else startTracking();
   }
 
+  function showDirections() {
+    const details = instructions.current;
+    if (!details) return;
+    details.open = true;
+    details.scrollIntoView({ block: "nearest" });
+    details.querySelector("summary")?.focus({ preventScroll: true });
+  }
+
   useEffect(() => () => {
     if (watchId.current !== null) navigator.geolocation?.clearWatch(watchId.current);
   }, []);
 
   return <section className="campus-map-section" aria-label="Planta do térreo">
     <div className="map-frame">
-      <details className="map-options">
-        <summary>Busca e opções de rota <ChevronDown size={17} aria-hidden="true" /></summary>
+      <section className="map-options" aria-labelledby="route-options-title">
+        <h2 id="route-options-title">Busca e opções de rota</h2>
         {children}
         <div className="route-planner">
           <label className="field">Origem
@@ -115,7 +129,7 @@ export function CampusMap({ locations, children }: Props) {
           <label className="field">Destino
             <select value={destination?.id ?? ""} onChange={(event) => selectLocation(event.target.value)} aria-label="Destino da rota">
               <option value="">Selecione o destino</option>
-              {floorLocations.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
+              {routeLocations.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
             </select>
           </label>
           <div className="route-planner-actions">
@@ -127,19 +141,35 @@ export function CampusMap({ locations, children }: Props) {
           </div>
           {trackingWarning ? <p className="tracking-warning" role="status">{trackingWarning}</p> : null}
         </div>
-        {activeRoute ? <ol className="map-route-steps">
-          {activeRoute.steps.map((step) => <li key={step}>{step}</li>)}
-        </ol> : null}
-      </details>
+      </section>
       <FloorMap
         locations={floorLocations}
-        selectedId={selected?.id}
+        selectedId={selected?.id === "biblioteca" ? "escada-biblioteca" : selected?.id}
         destinationId={destination?.id}
+        destinationName={destination?.name}
         points={activeRoute?.points}
         position={isTracking ? userSvgPos : null}
         onSelect={selectLocation}
       />
     </div>
-    {selected ? <div className="map-place-card"><LocationList locations={[selected]} from={returnTo} namesOnly /></div> : null}
+    {selected ? <article className="map-place-card panel">
+      <div className="map-place-heading">
+        <div>
+          <h2>{selected.name}</h2>
+          {selected.location || getLocationAddress(selected) ? <p>{selected.location || getLocationAddress(selected)}</p> : null}
+        </div>
+        {selected.verificationStatus !== "demo" ? <Link className="map-place-link"
+          href={{ pathname: `/locais/${selected.id}`, query: { voltar: returnTo } }}
+          aria-label={`Ver detalhes de ${selected.name}`}><ChevronRight size={21} aria-hidden="true" /></Link> : null}
+      </div>
+      <button type="button" className="primary" onClick={showDirections}><Route size={17} aria-hidden="true" /> Como chegar</button>
+      <details ref={instructions} className="map-directions">
+        <summary>Instruções do percurso</summary>
+        {activeRoute ? <>
+          <p>Rota demonstrativa · confira a sinalização do campus.</p>
+          <ol className="map-route-steps">{activeRoute.steps.map((step, index) => <li key={index}>{step}</li>)}</ol>
+        </> : <p>{routeMessage}</p>}
+      </details>
+    </article> : null}
   </section>;
 }

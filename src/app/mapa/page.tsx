@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { campusAreas, categories, getCampusArea, getLocations } from "@/data/catalog";
+import { campusAreas, categories, getCampusArea, getLocations, type CampusLocation } from "@/data/catalog";
+import { terreoLandmarks, terreoPlaces } from "@/data/terreo-map";
 import { filterLocations } from "@/lib/search";
 import { CampusMap } from "@/components/campus-map";
 import { SearchForm } from "@/components/search-form";
@@ -22,8 +23,20 @@ export default async function MapPage({ searchParams }: { searchParams: Params }
   const query = typeof params.q === "string" ? params.q.trim() : "";
   const area = campusAreas.find(({ id }) => id === params.area)?.id;
   const category = typeof params.categoria === "string" && Object.hasOwn(categories, params.categoria) ? params.categoria : "";
-  const locations = getLocations();
-  const places = filterLocations(locations, { query, category });
+  const landmarks: CampusLocation[] = terreoLandmarks.map((place) => ({
+    ...place,
+    description: place.location,
+    keywords: [],
+    category: "outros",
+    area: "patio",
+    floor: "Térreo",
+    verificationStatus: "demo",
+  }));
+  const locations = [...getLocations(), ...landmarks];
+  const places = filterLocations(locations.map((place) => ({
+    ...place,
+    keywords: [...place.keywords, terreoPlaces[place.id]?.label ?? ""],
+  })), { query, category });
   const visiblePlaces = area ? places.filter((place) => getCampusArea(place) === area) : places;
   const showResults = Boolean(query || category || area);
 

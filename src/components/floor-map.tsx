@@ -2,30 +2,14 @@
 
 import Image from "next/image";
 import { Maximize2, Minus, Plus, X } from "lucide-react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from "react";
 import floorMapImage from "@/assets/planta-terreo.svg";
+import { terreoMapBounds, terreoPlaces, type TerreoPoint } from "@/data/terreo-map";
 import type { CampusLocation } from "@/data/catalog";
-import type { TerreoPoint } from "@/lib/terreo-routing";
 
-// The illustration, route and locations share the original floor coordinates.
-const mapBounds = { x: 28, y: 130, width: 312, height: 570 };
-const blockLabels: Record<string, string> = {
-  "entrada-rua": "Entrada",
-  "entrada-estacionamento": "Entrada 2",
-  "estatua-pensador": "Pensador",
-  apoio: "Apoio",
-  "loja-1": "Loja 1",
-  auditorio: "Auditório",
-  "wc-1": "WC 1",
-  "central-atendimento": "CAA",
-  "loja-2": "Loja 2",
-  banco: "Banco",
-  matriculas: "Matrícula",
-  "cafe-cb": "Café",
-  "ginasio-quadra": "Ginásio",
-  "wc-2": "WC 2",
-  "sala-cix": "Sala CIX",
-};
+const { width, height } = terreoMapBounds;
+const viewBox = `0 0 ${width} ${height}`;
+const maxZoom = 2.5;
 
 export type WalkingPosition = TerreoPoint & { heading: number };
 
@@ -33,90 +17,164 @@ export function walkingHeading(from: TerreoPoint, to: TerreoPoint) {
   return Math.atan2(to.y - from.y, to.x - from.x) * 180 / Math.PI;
 }
 
+function boundedZoom(zoom: number) {
+  return Math.max(1, Math.min(maxZoom, zoom));
+}
+
+function enablePinch(viewport: HTMLDivElement, setZoom: Dispatch<SetStateAction<number>>) {
+  let lastDistance = 0;
+
+  function pinch(event: TouchEvent) {
+    if (event.touches.length !== 2) {
+      lastDistance = 0;
+      return;
+    }
+    if (event.cancelable) event.preventDefault();
+    const [a, b] = Array.from(event.touches);
+    const distance = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+    if (lastDistance && distance) {
+      const ratio = distance / lastDistance;
+      setZoom((zoom) => boundedZoom(zoom * ratio));
+    }
+    lastDistance = distance;
+  }
+
+  function reset() {
+    lastDistance = 0;
+  }
+
+  viewport.addEventListener("touchstart", pinch, { passive: false });
+  viewport.addEventListener("touchmove", pinch, { passive: false });
+  viewport.addEventListener("touchend", reset);
+  viewport.addEventListener("touchcancel", reset);
+  return () => {
+    viewport.removeEventListener("touchstart", pinch);
+    viewport.removeEventListener("touchmove", pinch);
+    viewport.removeEventListener("touchend", reset);
+    viewport.removeEventListener("touchcancel", reset);
+  };
+}
+
 type Props = {
   locations: CampusLocation[];
   selectedId?: string;
   destinationId?: string;
+  destinationName?: string;
   points?: TerreoPoint[];
   position: WalkingPosition | null;
   onSelect: (id: string) => void;
 };
 
-export function FloorMap({ locations, selectedId, destinationId, points, position, onSelect }: Props) {
+export function FloorMap({ locations, selectedId, destinationId, destinationName, points, position, onSelect }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const preview = useRef<HTMLDivElement>(null);
+  const enlarged = useRef<HTMLDivElement>(null);
   const [expanded, setExpanded] = useState(false);
-  const [zoom, setZoom] = useState(1);
+  const [previewZoom, setPreviewZoom] = useState(1);
+  const [dialogZoom, setDialogZoom] = useState(1);
+  const start = points?.[0];
   const next = points?.[1];
-  const end = points?.at(-1);
-  const viewBox = `${mapBounds.x} ${mapBounds.y} ${mapBounds.width} ${mapBounds.height}`;
   const line = points?.map(({ x, y }) => `${x},${y}`).join(" ");
-  const destination = locations.find(({ id }) => id === destinationId);
-  const routeStatus = destination ? `Destino: ${destination.name}`
+  const markerId = destinationId === "biblioteca" ? "escada-biblioteca" : destinationId;
+  const destinationPoint = markerId ? terreoPlaces[markerId]?.point : undefined;
+  const selectedPoint = selectedId ? terreoPlaces[selectedId]?.point : undefined;
+  const arrow = position ?? (start && next ? { ...start, heading: walkingHeading(start, next) } : null);
+  const routeStatus = next ? "Rota demonstrativa"
     : position ? "Posição aproximada pelo GPS" : "Planta do térreo";
 
+  useEffect(() => {
+    const previewViewport = preview.current;
+    const dialogViewport = enlarged.current;
+    if (!previewViewport || !dialogViewport) return;
+    const detachPreview = enablePinch(previewViewport, setPreviewZoom);
+    const detachDialog = enablePinch(dialogViewport, setDialogZoom);
+    return () => { detachPreview(); detachDialog(); };
+  }, []);
+
+  useEffect(() => {
+    if (!selectedPoint) return;
+    for (const viewport of [preview.current, expanded ? enlarged.current : null]) {
+      const plan = viewport?.firstElementChild;
+      if (!viewport || !plan) continue;
+      const planRect = plan.getBoundingClientRect();
+      const viewportRect = viewport.getBoundingClientRect();
+      const x = planRect.left - viewportRect.left + selectedPoint.x / width * planRect.width;
+      const y = planRect.top - viewportRect.top + selectedPoint.y / height * planRect.height;
+      if (y < 24 || y > viewport.clientHeight - 24) viewport.scrollTop += y - viewport.clientHeight / 2;
+      if (x < 24 || x > viewport.clientWidth - 24) viewport.scrollLeft += x - viewport.clientWidth / 2;
+    }
+  }, [selectedPoint, expanded]);
+
   function openMap() {
-    setZoom(1);
+    setDialogZoom(1);
     setExpanded(true);
     dialog.current?.showModal();
   }
 
-  function renderPlan(isExpanded: boolean) {
-    return <div className="floor-map-plan" style={isExpanded ? { width: `${zoom * 100}%`, maxWidth: `${zoom * 26}rem` } : undefined}>
+  function renderPlan(zoom: number) {
+    return <div className="floor-map-plan" style={{ width: `${zoom * 100}%`, maxWidth: `${zoom * 30}rem` }}>
       <Image src={floorMapImage} alt="" fill sizes="(max-width: 32rem) 100vw, 650px" />
-      {end && next ? <svg className="floor-map-overlay" viewBox={viewBox} aria-hidden="true">
+      {next ? <svg className="floor-map-overlay" viewBox={viewBox} aria-hidden="true">
         <polyline className="floor-route-outline" points={line} />
         <polyline className="floor-route-line" points={line} />
-        <circle className="floor-route-end" cx={end.x} cy={end.y} r="8" />
       </svg> : null}
       {locations.map((location) => {
-        if (!location.svgCoords) return null;
-        const { x, y } = location.svgCoords;
+        const place = terreoPlaces[location.id];
+        if (!place) return null;
+        const { point: { x, y }, align, label } = place;
         return <button
           key={location.id}
           type="button"
           className="floor-place"
-          style={{ left: `${(x - mapBounds.x) / mapBounds.width * 100}%`, top: `${(y - mapBounds.y) / mapBounds.height * 100}%` }}
+          style={{ left: `${x / width * 100}%`, top: `${y / height * 100}%` }}
+          data-align={align}
           data-kind={location.svgPinType}
-          data-destination={location.id === destinationId ? "true" : undefined}
           aria-current={selectedId === location.id ? "true" : undefined}
           aria-label={`Selecionar ${location.name}`}
           title={location.name}
           onClick={() => onSelect(location.id)}
-        >{blockLabels[location.id] ?? location.name}</button>;
+        ><span className="floor-place-label">{label}</span></button>;
       })}
-      {position ? <svg className="floor-map-overlay floor-position-overlay" viewBox={viewBox} aria-hidden="true">
-        <g className="floor-position-marker" style={{ transform: `translate(${position.x}px, ${position.y}px)` }}>
-          <circle r="15" className="floor-position-halo" />
-          <path d="M13 0 -9 -9 -5 0 -9 9Z" className="floor-position-arrow" transform={`rotate(${position.heading})`} />
-        </g>
+      {arrow || destinationPoint ? <svg className="floor-map-overlay floor-position-overlay" viewBox={viewBox} aria-hidden="true">
+        {destinationPoint ? <g transform={`translate(${destinationPoint.x} ${destinationPoint.y})`}>
+          <path className="floor-route-end" d="M0 3c-3-4-11-11-11-18a11 11 0 1 1 22 0C11-8 3-1 0 3Z" />
+          <circle cy="-15" r="3.3" fill="white" />
+        </g> : null}
+        {arrow ? <g className={position ? "floor-position-marker" : undefined} style={{ transform: `translate(${arrow.x}px, ${arrow.y}px)` }}>
+          <path d="M14 0 -10 -9 -5 0 -10 9Z" className="floor-position-arrow" transform={`rotate(${arrow.heading})`} />
+        </g> : null}
       </svg> : null}
-      {!locations.length ? <p className="floor-map-empty">Nenhum local neste prédio e andar.</p> : null}
     </div>;
   }
 
   return <div className="floor-map">
     <div className="floor-map-toolbar">
-      <span className="floor-map-status" role="status">{routeStatus}</span>
+      <div className="floor-map-caption" role="status">
+        <strong>{routeStatus}</strong>
+        {destinationName ? <small>{destinationName}</small> : null}
+      </div>
       <button type="button" className="secondary" onClick={openMap}><Maximize2 size={17} aria-hidden="true" /> Ampliar mapa</button>
     </div>
-    <div className="floor-map-preview" role="group" aria-label="Prévia da planta interna do térreo">{renderPlan(false)}</div>
+    <div className="floor-map-preview" ref={preview} role="region" aria-label="Planta do térreo. Deslize para mover o mapa e use dois dedos para ampliar." tabIndex={0}>
+      {renderPlan(previewZoom)}
+    </div>
     <dialog className="floor-map-dialog" ref={dialog} aria-labelledby="floor-map-dialog-title" onClose={() => setExpanded(false)}>
       <div className="floor-map-dialog-header">
-        <div><h2 id="floor-map-dialog-title">Planta do térreo</h2><p role="status">{routeStatus}</p></div>
+        <div><h2 id="floor-map-dialog-title">Planta do térreo</h2><p role="status">{routeStatus}{destinationName ? ` · ${destinationName}` : ""}</p></div>
         <button type="button" className="secondary floor-map-icon" aria-label="Fechar mapa" onClick={() => dialog.current?.close()}>
           <X size={21} aria-hidden="true" />
         </button>
       </div>
-      <div className="floor-map-scroll" role="region" aria-label="Planta ampliada. Role para mover o mapa." tabIndex={0}>
-        {expanded ? renderPlan(true) : null}
+      <div className="floor-map-scroll" ref={enlarged} role="region" aria-label="Planta ampliada. Deslize para mover o mapa." tabIndex={0}>
+        {expanded ? renderPlan(dialogZoom) : null}
       </div>
       <div className="floor-map-toolbar floor-map-dialog-controls">
         <div className="floor-map-zoom" role="group" aria-label="Zoom do mapa">
-          <button type="button" className="secondary floor-map-icon" aria-label="Diminuir zoom" disabled={zoom === 1} onClick={() => setZoom((level) => Math.max(1, level - .5))}>
+          <button type="button" className="secondary floor-map-icon" aria-label="Diminuir zoom" disabled={dialogZoom === 1} onClick={() => setDialogZoom((level) => boundedZoom(level - .5))}>
             <Minus size={19} aria-hidden="true" />
           </button>
-          <span aria-live="polite">{zoom * 100}%</span>
-          <button type="button" className="secondary floor-map-icon" aria-label="Aumentar zoom" disabled={zoom === 2.5} onClick={() => setZoom((level) => Math.min(2.5, level + .5))}>
+          <span aria-live="polite">{Math.round(dialogZoom * 100)}%</span>
+          <button type="button" className="secondary floor-map-icon" aria-label="Aumentar zoom" disabled={dialogZoom === maxZoom} onClick={() => setDialogZoom((level) => boundedZoom(level + .5))}>
             <Plus size={19} aria-hidden="true" />
           </button>
         </div>

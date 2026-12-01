@@ -1,7 +1,8 @@
 import type { CampusLocation } from "../data/catalog";
+import { getTerreoAccess, terreoPlaces, terreoWalkways, type TerreoPoint } from "../data/terreo-map.ts";
 import { decodePlusCode } from "./plus-code.ts";
 
-export type TerreoPoint = { x: number; y: number };
+export type { TerreoPoint } from "../data/terreo-map.ts";
 export type TerreoRoute = {
   points: TerreoPoint[];
   waypoints: CampusLocation[];
@@ -10,91 +11,45 @@ export type TerreoRoute = {
 
 export const CURRENT_LOCATION_ID = "current-location";
 
-type GraphNode = TerreoPoint & { id: string; locationId?: string };
-type GraphEdge = { from: string; to: string; corridor?: boolean };
+type GraphNode = TerreoPoint & { id: string };
+type GraphEdge = { from: string; to: string };
 type Link = { to: string; weight: number };
 
-const spineNodes: GraphNode[] = [
-  { id: "patio-centro", x: 142, y: 195 },
-  { id: "corredor-norte", x: 142, y: 245 },
-  { id: "corredor-auditorio", x: 142, y: 270 },
-  { id: "corredor-caa", x: 142, y: 313 },
-  { id: "corredor-matricula", x: 142, y: 381 },
-  { id: "corredor-cafe", x: 145, y: 432 },
-  { id: "corredor-quadra", x: 145, y: 500 },
-  { id: "corredor-sul", x: 145, y: 615 },
-];
-
-const pinLocations: Record<string, TerreoPoint> = {
-  "entrada-rua": { x: 68, y: 189 },
-  "estatua-pensador": { x: 142, y: 171 },
-  "entrada-estacionamento": { x: 182, y: 187 },
-  apoio: { x: 92, y: 224 },
-  "loja-1": { x: 111, y: 270 },
-  auditorio: { x: 168, y: 267 },
-  "wc-1": { x: 112, y: 306 },
-  "central-atendimento": { x: 172, y: 313 },
-  "loja-2": { x: 116, y: 345 },
-  banco: { x: 177, y: 345 },
-  matriculas: { x: 143, y: 381 },
-  "cafe-cb": { x: 165, y: 432 },
-  "ginasio-quadra": { x: 190, y: 500 },
-  "wc-2": { x: 124, y: 608 },
-  "sala-cix": { x: 135, y: 662 },
+const nodeById = new Map<string, GraphNode>();
+const graphEdges: GraphEdge[] = [];
+const corridorSegments: { from: GraphNode; to: GraphNode }[] = [];
+for (const { nodes, corridor } of terreoWalkways) {
+  let previous: GraphNode | undefined;
+  for (const [id, x, y] of nodes) {
+    const node = { id, x, y };
+    nodeById.set(id, node);
+    if (previous) {
+      graphEdges.push({ from: previous.id, to: id });
+      if (corridor) corridorSegments.push({ from: previous, to: node });
+    }
+    previous = node;
+  }
+}
+const landmarksByNode: Record<string, string> = {
+  patio: "estatua-pensador",
+  "leste-431": "central-atendimento",
+  "leste-545": "matriculas",
+  cafe: "cafe-cb",
+  "sul-809": "ginasio-quadra",
 };
-
-const pinToSpine: Record<string, string> = {
-  "entrada-rua": "patio-centro",
-  "estatua-pensador": "patio-centro",
-  "entrada-estacionamento": "patio-centro",
-  apoio: "patio-centro",
-  "loja-1": "corredor-auditorio",
-  auditorio: "corredor-auditorio",
-  "wc-1": "corredor-caa",
-  "central-atendimento": "corredor-caa",
-  "loja-2": "corredor-matricula",
-  banco: "corredor-matricula",
-  matriculas: "corredor-matricula",
-  "cafe-cb": "corredor-cafe",
-  "ginasio-quadra": "corredor-quadra",
-  "wc-2": "corredor-sul",
-  "sala-cix": "corredor-sul",
-};
-
-const spineEdges: GraphEdge[] = spineNodes.slice(1).map((node, index) => ({
-  from: spineNodes[index].id,
-  to: node.id,
-  corridor: true,
-}));
-
-const landmarksBySpine: Record<string, string[]> = {
-  "patio-centro": ["estatua-pensador"],
-  "corredor-caa": ["central-atendimento"],
-  "corredor-matricula": ["matriculas"],
-  "corredor-cafe": ["cafe-cb"],
-  "corredor-quadra": ["ginasio-quadra"],
-};
-const preferredLandmarks = ["estatua-pensador", "matriculas", "cafe-cb", "central-atendimento", "ginasio-quadra"];
-
 const referencePoints = [
-  { code: "689QFPX7+4X", x: 68, y: 189 },
-  { code: "689QFPW7+VV", x: 142, y: 171 },
-  { code: "689QFPW7+WV", x: 92, y: 224 },
-  { code: "689QFPW7+RP", x: 172, y: 313 },
-  { code: "689QFPW7+VJ", x: 143, y: 381 },
-  { code: "689QFPW7+WP", x: 165, y: 432 },
-  { code: "689QFPW7+R8", x: 135, y: 662 },
-].map(({ code, x, y }) => ({ ...decodePlusCode(code), x, y }));
+  ["689QFPX7+4X", "entrada-rua"],
+  ["689QFPW7+VV", "estatua-pensador"],
+  ["689QFPW7+WV", "apoio"],
+  ["689QFPW7+RP", "central-atendimento"],
+  ["689QFPW7+VJ", "matriculas"],
+  ["689QFPW7+WP", "cafe-cb"],
+  ["689QFPW7+R8", "sala-cix"],
+].map(([code, id]) => ({ ...decodePlusCode(code), ...terreoPlaces[id].point }));
 
 const referenceLatitude = referencePoints.reduce((sum, point) => sum + point.latitude, 0) / referencePoints.length;
 const referenceLongitude = referencePoints.reduce((sum, point) => sum + point.longitude, 0) / referencePoints.length;
 const longitudeScale = Math.cos((referenceLatitude * Math.PI) / 180) * 111_320;
-
-const spineNodeById = new Map(spineNodes.map((node) => [node.id, node]));
-const corridorSegments = spineEdges.map(({ from, to }) => ({
-  from: spineNodeById.get(from)!,
-  to: spineNodeById.get(to)!,
-}));
 
 function distance(a: TerreoPoint, b: TerreoPoint) {
   return Math.hypot(a.x - b.x, a.y - b.y);
@@ -144,7 +99,6 @@ export function projectGpsToTerreoSvg(latitude: number, longitude: number): Terr
   const projected = exactReference
     ? { x: exactReference.x, y: exactReference.y }
     : { x: x / totalWeight, y: y / totalWeight };
-  if (projected.x < 35 || projected.x > 225 || projected.y < 145 || projected.y > 690) return null;
 
   let nearestCorridor: TerreoPoint | undefined;
   let corridorDistance = Number.POSITIVE_INFINITY;
@@ -156,32 +110,14 @@ export function projectGpsToTerreoSvg(latitude: number, longitude: number): Terr
       nearestCorridor = candidate;
     }
   }
-  if (!nearestCorridor || corridorDistance > 90) return null;
-
-  const snapStrength = Math.min(0.85, corridorDistance / 32);
-  return {
-    x: projected.x + (nearestCorridor.x - projected.x) * snapStrength,
-    y: projected.y + (nearestCorridor.y - projected.y) * snapStrength,
-  };
+  return nearestCorridor && corridorDistance <= 85 ? nearestCorridor : null;
 }
 
-function buildGraph(locations: CampusLocation[]) {
-  const nodes = new Map<string, GraphNode>();
-  const adjacency = new Map<string, Link[]>();
-  const locationsById = new Map(locations.map((location) => [location.id, location]));
-  const locationNodes = Object.keys(pinToSpine).flatMap((id) => {
-    const location = locationsById.get(id);
-    const point = location?.svgCoords ?? pinLocations[id];
-    return point ? [{ id, locationId: id, ...point }] : [];
-  });
+function buildGraph() {
+  const nodes = new Map(nodeById);
+  const adjacency = new Map<string, Link[]>([...nodes.keys()].map((id) => [id, []]));
 
-  for (const node of [...spineNodes, ...locationNodes]) {
-    nodes.set(node.id, node);
-    adjacency.set(node.id, []);
-  }
-
-  const pinEdges = locationNodes.map(({ id }) => ({ from: id, to: pinToSpine[id] }));
-  for (const edge of [...spineEdges, ...pinEdges]) {
+  for (const edge of graphEdges) {
     const from = nodes.get(edge.from);
     const to = nodes.get(edge.to);
     if (!from || !to) continue;
@@ -193,6 +129,8 @@ function buildGraph(locations: CampusLocation[]) {
   return { nodes, adjacency };
 }
 
+const libraryTransition = "Chegue à escada ao lado do Café CB. Desça do Térreo ao Subsolo para acessar a Biblioteca. O trajeto no Subsolo não está desenhado nesta planta.";
+
 export function calculateTerreoRoute(
   originId: string,
   destinationId: string,
@@ -200,11 +138,14 @@ export function calculateTerreoRoute(
   currentPosition?: TerreoPoint | null,
 ): TerreoRoute | null {
   if (!originId || !destinationId || originId === destinationId) return null;
-  const { nodes, adjacency } = buildGraph(locations);
-  const destination = nodes.get(destinationId);
-  if (!destination) return null;
-
-  const startId = originId;
+  const { nodes, adjacency } = buildGraph();
+  const endId = getTerreoAccess(destinationId);
+  if (!endId || !nodes.has(endId)) return null;
+  const startId = originId === CURRENT_LOCATION_ID ? CURRENT_LOCATION_ID : getTerreoAccess(originId);
+  if (!startId) return null;
+  if (startId === endId) {
+    return destinationId === "biblioteca" ? { points: [], waypoints: [], steps: [libraryTransition] } : null;
+  }
   if (originId === CURRENT_LOCATION_ID) {
     if (!currentPosition) return null;
     const originNode: GraphNode = { id: CURRENT_LOCATION_ID, ...currentPosition };
@@ -253,7 +194,7 @@ export function calculateTerreoRoute(
       }
     }
     if (!current || !Number.isFinite(currentDistance)) break;
-    if (current === destinationId) break;
+    if (current === endId) break;
     unvisited.delete(current);
 
     for (const link of adjacency.get(current) ?? []) {
@@ -266,8 +207,8 @@ export function calculateTerreoRoute(
     }
   }
 
-  if (!distances.has(destinationId)) return null;
-  const path = [destinationId];
+  if (!distances.has(endId)) return null;
+  const path = [endId];
   while (path[0] !== startId) {
     const predecessor = previous.get(path[0]);
     if (!predecessor) return null;
@@ -280,25 +221,27 @@ export function calculateTerreoRoute(
     .map(({ x: pointX, y: pointY }) => ({ x: pointX, y: pointY }))
     .filter((point, index, points) => index === 0 || distance(point, points[index - 1]) > 0.1));
   const locationById = new Map(locations.map((location) => [location.id, location]));
-  const spinePath = path.filter((id) => spineNodeById.has(id));
-  const landmarkIds = spinePath.flatMap((id) => landmarksBySpine[id] ?? []);
-  const waypoints = preferredLandmarks
-    .filter((id) => landmarkIds.includes(id))
+  const landmarkIds = new Set(path.flatMap((id) => landmarksByNode[id] ?? []));
+  const waypoints = [...landmarkIds]
     .map((id) => locationById.get(id))
     .filter((location): location is CampusLocation =>
       location !== undefined && location.id !== originId && location.id !== destinationId)
     .slice(0, 3);
   const originName = originId === CURRENT_LOCATION_ID ? "sua localização atual" : locationById.get(originId)?.name ?? "o ponto de origem";
-  const destinationLocation = locationById.get(destinationId);
-  const steps = [`Saia de ${originName} em direção ao corredor principal do Térreo.`];
-
-  if (spinePath.length > 1 && waypoints.length) {
-    steps.push(`Siga reto pelo corredor principal passando próximo a ${waypoints.map(({ name }) => name).join(", ")}.`);
+  const destinationName = locationById.get(destinationId)?.name ?? terreoPlaces[destinationId]?.label ?? "o destino";
+  const steps = [`Parta de ${originName} pelo percurso indicado no térreo.`];
+  for (let index = 1; index < routePoints.length - 1; index++) {
+    const [a, b, c] = routePoints.slice(index - 1, index + 2);
+    const cross = (b.x - a.x) * (c.y - b.y) - (b.y - a.y) * (c.x - b.x);
+    const dot = (b.x - a.x) * (c.x - b.x) + (b.y - a.y) * (c.y - b.y);
+    if (Math.abs(Math.atan2(cross, dot)) >= Math.PI / 3) {
+      steps.push(`Na próxima curva do percurso marcado, vire à ${cross > 0 ? "direita" : "esquerda"}.`);
+    }
   }
-  if (destinationLocation) {
-    const firstDirection = destinationLocation.directions?.[0];
-    steps.push(`Siga até ${destinationLocation.name}${firstDirection ? `. ${firstDirection}` : ""}`);
-  }
+  if (waypoints.length) steps.push(`Referências no caminho: ${waypoints.map(({ name }) => name).join(", ")}.`);
+  steps.push(destinationId === "biblioteca"
+    ? libraryTransition
+    : `Siga até o acesso de ${destinationName}.`);
 
   return { points: routePoints, waypoints, steps };
 }

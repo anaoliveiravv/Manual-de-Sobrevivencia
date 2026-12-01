@@ -14,18 +14,17 @@ test("calcula rota pelo corredor e inclui referências na ordem percorrida", () 
   const route = calculateTerreoRoute("entrada-rua", "sala-cix", locations);
 
   assert.ok(route);
-  assert.deepEqual(route.points[0], { x: 68, y: 189 });
-  assert.deepEqual(route.points.at(-1), { x: 135, y: 662 });
+  assert.deepEqual(route.points[0], { x: 131, y: 181 });
+  assert.deepEqual(route.points.at(-1), { x: 232, y: 1030 });
   assert.deepEqual(
     route.waypoints.map(({ id }) => id),
-    ["estatua-pensador", "matriculas", "cafe-cb"],
+    ["estatua-pensador", "ginasio-quadra"],
   );
-  assert.equal(route.steps.length, 3);
-  assert.match(route.steps[0], /^Saia de Entrada Principal/);
-  assert.match(route.steps[1], /Estátua do Pensador, Central de Matrícula, Café/);
-  assert.match(route.steps[2], /^Siga até Sala CIX\./);
-  assert.ok(route.points.length < 8);
-  assert.ok(!route.points.some(({ x, y }) => x === 142 && [245, 270, 313].includes(y)));
+  assert.match(route.steps[0], /^Parta de Entrada Principal/);
+  assert.ok(route.steps.some((step) => /Estátua do Pensador, Ginásio/.test(step)));
+  assert.match(route.steps.at(-1), /^Siga até o acesso de Sala CIX\./);
+  assert.ok(route.points.some(({ x, y }) => x === 224 && y === 574));
+  assert.ok(!route.points.some(({ x, y }) => x === 224 && [352, 431, 509].includes(y)));
 });
 
 test("usa a posição projetada como origem de uma rota", () => {
@@ -33,22 +32,21 @@ test("usa a posição projetada como origem de uma rota", () => {
     CURRENT_LOCATION_ID,
     "cafe-cb",
     locations,
-    { x: 68, y: 189 },
+    { x: 131, y: 181 },
   );
 
   assert.ok(route);
-  assert.deepEqual(route.points[0], { x: 68, y: 189 });
-  assert.deepEqual(route.points.at(-1), { x: 165, y: 432 });
+  assert.deepEqual(route.points[0], { x: 131, y: 181 });
+  assert.deepEqual(route.points.at(-1), { x: 300, y: 652 });
   assert.match(route.steps[0], /localização atual/);
 });
 
 test("projeta referências medidas e rejeita posições fora do campus", () => {
   const entrance = decodePlusCode("689QFPX7+4X");
   const entrancePosition = projectGpsToTerreoSvg(entrance.latitude, entrance.longitude);
-  assert.ok(entrancePosition && entrancePosition.x > 120 && entrancePosition.x < 145);
-  assert.ok(entrancePosition && entrancePosition.y > 189 && entrancePosition.y < 200);
+  assert.deepEqual(entrancePosition, { x: 131, y: 181 });
   const studentSupport = decodePlusCode("689QFPW7+RP");
   const snapped = projectGpsToTerreoSvg(studentSupport.latitude, studentSupport.longitude);
-  assert.ok(snapped && snapped.x < 160 && snapped.y < 315);
+  assert.ok(snapped && snapped.x > 262 && snapped.x < 280 && snapped.y > 420 && snapped.y < 440);
   assert.equal(projectGpsToTerreoSvg(0, 0), null);
 });
