@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Accessibility, ArrowRight, Building2, DoorOpen, FlaskConical, Map, Settings } from "lucide-react";
-import campus from "@/assets/campus.png";
+import campus from "@/assets/ceuma-renascenca.jpg";
 import { getFeaturedLocations } from "@/data/catalog";
 import { SearchForm } from "@/components/search-form";
 import { LocationList } from "@/components/ui";
@@ -26,7 +26,7 @@ export default function Home() {
         <Image
           className="home-hero-image"
           src={campus}
-          alt=""
+          alt="Fachada da Universidade CEUMA no Campus Renascença"
           sizes="(min-width: 62rem) 420px, 42vw"
           fetchPriority="high"
           loading="eager"

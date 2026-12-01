@@ -5,18 +5,20 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Copy, MapPin, LocateFixed, Route } from "lucide-react";
-import floorMapImage from "@/assets/mapa-terreo.svg";
+import { FloorMap, walkingHeading, type WalkingPosition } from "@/components/floor-map";
 import type { CampusLocation } from "@/data/catalog";
 import { decodePlusCode, encodePlusCode } from "@/lib/plus-code";
 import {
   calculateTerreoRoute,
   CURRENT_LOCATION_ID,
   projectGpsToTerreoSvg,
-  type TerreoPoint,
 } from "@/lib/terreo-routing";
 
 const buildings = ["Todos", "Pátio Principal", "Prédio I", "Prédio II", "Prédio III", "Prédio IV", "Prédio V"];
 const floors = ["Todos", "Subsolo", "Térreo", "Sobreloja", "1º Andar", "2º Andar", "3º Andar", "4º Andar", "5º Andar"];
+const exampleOrigin = "entrada-rua";
+const exampleDestination = "sala-cix";
+const examplePoints = calculateTerreoRoute(exampleOrigin, exampleDestination, [])?.points ?? [];
 
 type Props = {
   locations: CampusLocation[];
@@ -33,7 +35,7 @@ export function CampusMap({ locations, selectedId }: Props) {
   const [routeOrigin, setRouteOrigin] = useState("");
   const [routeDestination, setRouteDestination] = useState("");
   const [isTracking, setIsTracking] = useState(false);
-  const [userSvgPos, setUserSvgPos] = useState<TerreoPoint | null>(null);
+  const [userSvgPos, setUserSvgPos] = useState<WalkingPosition | null>(null);
   const [trackingWarning, setTrackingWarning] = useState("");
   const watchId = useRef<number | null>(null);
   const selected = locations.find(({ id }) => id === selectedId);
@@ -46,6 +48,9 @@ export function CampusMap({ locations, selectedId }: Props) {
   const activeRoute = routeOrigin && routeDestination
     ? calculateTerreoRoute(routeOrigin, routeDestination, floorLocations, userSvgPos)
     : null;
+  const showExample = !routeOrigin && !routeDestination && !isTracking &&
+    floorLocations.some(({ id }) => id === exampleOrigin) &&
+    floorLocations.some(({ id }) => id === exampleDestination);
   const routeOriginName = routeOrigin === CURRENT_LOCATION_ID
     ? "Minha localização atual"
     : floorLocations.find(({ id }) => id === routeOrigin)?.name ?? "Origem";
@@ -113,7 +118,11 @@ export function CampusMap({ locations, selectedId }: Props) {
         ({ coords }) => {
           setUserPlusCode(encodePlusCode(coords.latitude, coords.longitude));
           const position = projectGpsToTerreoSvg(coords.latitude, coords.longitude);
-          setUserSvgPos(position);
+          setUserSvgPos((previous) => {
+            if (!position) return null;
+            const moved = previous && Math.hypot(position.x - previous.x, position.y - previous.y) > 2;
+            return { ...position, heading: moved ? walkingHeading(previous, position) : previous?.heading ?? -90 };
+          });
           setTrackingWarning(position ? "" : "Sua localização foi detectada fora da área navegável do Térreo.");
         },
         () => {
@@ -205,55 +214,16 @@ export function CampusMap({ locations, selectedId }: Props) {
         <span><i className="legend-reference" />Pontos de referência e serviços</span>
         <span><i className="legend-bathroom" />Banheiros</span>
       </div>
-      <div className="floor-map" role="group" aria-label="Mapa vetorial interativo do Térreo">
-        <div className="floor-map-svg">
-          <Image
-            src={floorMapImage}
-            alt="Planta vetorial do Térreo com pinos de entradas, setores, serviços e banheiros"
-            fill
-            sizes="(max-width: 46rem) 100vw, 430px"
-          />
-          {activeRoute?.points.length ? <svg className="floor-map-overlay" viewBox="0 0 430 720" aria-hidden="true">
-            <polyline
-              className="floor-route-outline"
-              points={activeRoute.points.map(({ x, y }) => `${x},${y}`).join(" ")}
-            />
-            <polyline
-              className="floor-route-line"
-              points={activeRoute.points.map(({ x, y }) => `${x},${y}`).join(" ")}
-            />
-            <circle className="floor-route-start" cx={activeRoute.points[0].x} cy={activeRoute.points[0].y} r="6" />
-            <circle
-              className="floor-route-end"
-              cx={activeRoute.points[activeRoute.points.length - 1].x}
-              cy={activeRoute.points[activeRoute.points.length - 1].y}
-              r="6"
-            />
-          </svg> : null}
-          {isTracking && userSvgPos ? <svg className="floor-map-overlay user-position-overlay" viewBox="0 0 430 720" aria-hidden="true">
-            <circle className="user-position-pulse" cx={userSvgPos.x} cy={userSvgPos.y} r="9" />
-            <circle className="user-position-dot" cx={userSvgPos.x} cy={userSvgPos.y} r="5" />
-          </svg> : null}
-          {floorLocations.map((location) => <button
-            key={location.id}
-            type="button"
-            className="floor-map-svg-pin"
-            style={{
-              left: `${(location.svgCoords!.x / 430) * 100}%`,
-              top: `${(location.svgCoords!.y / 720) * 100}%`,
-              color: location.svgPinType === "entrance" ? "#EF4444"
-                : location.svgPinType === "sector" ? "#6366F1"
-                  : location.svgPinType === "bathroom" ? "#6EE7B7" : "#F59E0B",
-            }}
-            data-svg-pin-id={location.svgPinId}
-            title={location.name}
-            aria-label={`Selecionar ${location.name}`}
-            aria-current={selected?.id === location.id ? "true" : undefined}
-            onClick={() => selectLocation(location)}
-          />)}
-        </div>
-        {!floorLocations.length ? <p className="floor-map-empty">Nenhum local cadastrado neste prédio e andar.</p> : null}
-      </div>
+      <FloorMap
+        locations={floorLocations}
+        selectedId={selectedId}
+        destinationId={showExample ? exampleDestination : routeDestination}
+        points={activeRoute?.points ?? (showExample ? examplePoints : [])}
+        example={showExample}
+        position={isTracking ? userSvgPos : null}
+        followRoute={routeOrigin === CURRENT_LOCATION_ID}
+        onSelect={selectLocation}
+      />
       {activeRoute ? <section className="route-summary" aria-labelledby="route-summary-title">
         <h3 id="route-summary-title">Rota: {routeOriginName} → {routeDestinationName}</h3>
         {activeRoute.waypoints.length ? <p><strong>Pontos de referência:</strong> {activeRoute.waypoints.map(({ name }) => name).join(" · ")}</p> : null}

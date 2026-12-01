@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="312" height="570" viewBox="28 130 312 570">
+  <rect x="28" y="130" width="312" height="570" fill="#e7efec"/>
+  <path d="M17 125 50 125 73 705H40Z" fill="#4d6576"/>
+  <path d="m37 130 22 570" stroke="#b0c6cb" stroke-width="1.5" stroke-dasharray="7 8"/>
+  <text x="49" y="470" transform="rotate(-92 49 470)" fill="#fff" font-size="9" font-weight="700" letter-spacing="1.1" text-anchor="middle" font-family="system-ui,sans-serif">RUA ANAPURUS</text>
+
+  <rect x="81" y="146" width="116" height="94" rx="9" fill="#bfd5ce"/>
+  <rect x="218" y="232" width="105" height="177" rx="8" fill="#d5e0e2" stroke="#a2b9c2"/>
+  <path d="M231 268h79m-79 22h79m-79 22h79m-79 22h79m-79 22h79m-79 22h79M258 268v110m26-110v110" stroke="#bacbd1"/>
+  <rect x="194" y="468" width="130" height="86" rx="10" fill="#a9c8be"/>
+  <rect x="205" y="479" width="108" height="63" rx="4" fill="none" stroke="#dbeae2" stroke-width="2"/>
+  <path d="M259 479v63m39-50h15v37h-15zm-93 0h15v37h-15z" fill="none" stroke="#dbeae2" stroke-width="2"/>
+  <circle cx="259" cy="511" r="10" fill="none" stroke="#dbeae2" stroke-width="2"/>
+  <rect x="169" y="596" width="117" height="65" rx="10" fill="#c4dacc"/>
+
+  <path d="M68 189h29l45 6 40-8h49m-89 8v186l3 51v183l-10 47m7-491v24m0 29H92m50 46h-31m31 0 26-3m-26 39h-30m30 7h30m-30 32h-26m26 0h35m-32 87h20m-20 68h45m-45 108h-21"
+    fill="none" stroke="#b0c4c9" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M68 189h29l45 6 40-8h49m-89 8v186l3 51v183l-10 47m7-491v24m0 29H92m50 46h-31m31 0 26-3m-26 39h-30m30 7h30m-30 32h-26m26 0h35m-32 87h20m-20 68h45m-45 108h-21"
+    fill="none" stroke="#f9fcfa" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <g fill="#3b625f" font-family="system-ui,sans-serif" font-size="9" font-weight="740" text-anchor="middle">
+    <text x="139" y="154">PÁTIO PRINCIPAL</text>
+    <text x="271" y="252">ESTACIONAMENTO</text>
+    <text x="257" y="533">QUADRA</text>
+    <text x="228" y="629">PRAÇA DO BACURI</text>
+  </g>
+</svg>
