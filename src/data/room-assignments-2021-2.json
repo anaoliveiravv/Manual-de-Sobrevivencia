@@ -1,0 +1,1568 @@
+{
+  "sourceFile": "Mapa-de-Salas-por-Curso-09-08-21.xlsx",
+  "referenceTerm": "Renascença 2021.2",
+  "referenceDate": "2021-08-09",
+  "warning": "Distribuição acadêmica histórica; confirme com a universidade. O arquivo não informa coordenadas, andares ou caminhos internos verificados.",
+  "assignments": [
+    {
+      "course": "Administração",
+      "shift": "Matutino",
+      "period": "1M1 + 2M1",
+      "building": "Ceuma IV",
+      "room": "103",
+      "label": "Ceuma IV · Sala 103"
+    },
+    {
+      "course": "Administração",
+      "shift": "Noturno",
+      "period": "3N1+ 4N1",
+      "building": "Ceuma IV",
+      "room": "106",
+      "label": "Ceuma IV · Sala 106"
+    },
+    {
+      "course": "Administração",
+      "shift": "Matutino",
+      "period": "3M1+ 4M1",
+      "building": "Ceuma IV",
+      "room": "201",
+      "label": "Ceuma IV · Sala 201"
+    },
+    {
+      "course": "Administração",
+      "shift": "Noturno",
+      "period": "5N1+ 6N1",
+      "building": "Ceuma III",
+      "room": "301",
+      "label": "Ceuma III · Sala 301"
+    },
+    {
+      "course": "Administração",
+      "shift": "Matutino",
+      "period": "5M1 + 6M1",
+      "building": "Ceuma V",
+      "room": "303",
+      "label": "Ceuma V · Sala 303"
+    },
+    {
+      "course": "Administração",
+      "shift": "Noturno",
+      "period": "7N1",
+      "building": "Ceuma III",
+      "room": "204",
+      "label": "Ceuma III · Sala 204"
+    },
+    {
+      "course": "Administração",
+      "shift": "Matutino",
+      "period": "7M1",
+      "building": "Ceuma IV",
+      "room": "104",
+      "label": "Ceuma IV · Sala 104"
+    },
+    {
+      "course": "Administração",
+      "shift": "Noturno",
+      "period": "8N1",
+      "building": "Ceuma III",
+      "room": "203",
+      "label": "Ceuma III · Sala 203"
+    },
+    {
+      "course": "Administração",
+      "shift": "Matutino",
+      "period": "8M1",
+      "building": "Ceuma IV",
+      "room": "105",
+      "label": "Ceuma IV · Sala 105"
+    },
+    {
+      "course": "Administração",
+      "shift": "Noturno",
+      "period": "7N2+ 8N2",
+      "building": "Ceuma III",
+      "room": "302",
+      "label": "Ceuma III · Sala 302"
+    },
+    {
+      "course": "Biomedicina",
+      "shift": "Matutino",
+      "period": "1M1+2M1",
+      "building": "Ceuma IV",
+      "room": "301",
+      "label": "Ceuma IV · Sala 301"
+    },
+    {
+      "course": "Biomedicina",
+      "shift": "Noturno",
+      "period": "5N1",
+      "building": "Ceuma II",
+      "room": "305",
+      "label": "Ceuma II · Sala 305"
+    },
+    {
+      "course": "Biomedicina",
+      "shift": "Matutino",
+      "period": "3M1+4M1",
+      "building": "Ceuma IV",
+      "room": "302",
+      "label": "Ceuma IV · Sala 302"
+    },
+    {
+      "course": "Biomedicina",
+      "shift": "Noturno",
+      "period": "6N1 + 7N1",
+      "building": "Ceuma II",
+      "room": "303",
+      "label": "Ceuma II · Sala 303"
+    },
+    {
+      "course": "Biomedicina",
+      "shift": "Vespertino",
+      "period": "6V1",
+      "building": "Ceuma IV",
+      "room": "305",
+      "label": "Ceuma IV · Sala 305"
+    },
+    {
+      "course": "Biomedicina",
+      "shift": "Vespertino",
+      "period": "7V1",
+      "building": "Ceuma IV",
+      "room": "306",
+      "label": "Ceuma IV · Sala 306"
+    },
+    {
+      "course": "Biomedicina",
+      "shift": "Vespertino",
+      "period": "8V1",
+      "building": "Ceuma IV",
+      "room": "307",
+      "label": "Ceuma IV · Sala 307"
+    },
+    {
+      "course": "Ciências Contábeis",
+      "shift": "Vespertino",
+      "period": "3V1+ 4V1",
+      "building": "Ceuma V",
+      "room": "306",
+      "label": "Ceuma V · Sala 306"
+    },
+    {
+      "course": "Ciências Contábeis",
+      "shift": "Noturno",
+      "period": "3N1+4N1",
+      "building": "Ceuma II",
+      "room": "101",
+      "label": "Ceuma II · Sala 101"
+    },
+    {
+      "course": "Direito",
+      "shift": "Matutino",
+      "period": "1M1",
+      "building": "Ceuma IV",
+      "room": "303",
+      "label": "Ceuma IV · Sala 303"
+    },
+    {
+      "course": "Direito",
+      "shift": "Vespertino",
+      "period": "1V1",
+      "building": "Ceuma V",
+      "room": "311",
+      "label": "Ceuma V · Sala 311"
+    },
+    {
+      "course": "Direito",
+      "shift": "Matutino",
+      "period": "2M1",
+      "building": "Ceuma IV",
+      "room": "403",
+      "label": "Ceuma IV · Sala 403"
+    },
+    {
+      "course": "Direito",
+      "shift": "Vespertino",
+      "period": "2V1",
+      "building": "Ceuma III",
+      "room": "101",
+      "label": "Ceuma III · Sala 101"
+    },
+    {
+      "course": "Direito",
+      "shift": "Matutino",
+      "period": "2M2",
+      "building": "Ceuma III",
+      "room": "102",
+      "label": "Ceuma III · Sala 102"
+    },
+    {
+      "course": "Direito",
+      "shift": "Vespertino",
+      "period": "4V1",
+      "building": "Ceuma V",
+      "room": "312",
+      "label": "Ceuma V · Sala 312"
+    },
+    {
+      "course": "Direito",
+      "shift": "Matutino",
+      "period": "3M1",
+      "building": "Ceuma III",
+      "room": "103",
+      "label": "Ceuma III · Sala 103"
+    },
+    {
+      "course": "Direito",
+      "shift": "Vespertino",
+      "period": "6V1",
+      "building": "Ceuma III",
+      "room": "102",
+      "label": "Ceuma III · Sala 102"
+    },
+    {
+      "course": "Direito",
+      "shift": "Matutino",
+      "period": "4M1",
+      "building": "Ceuma V",
+      "room": "312",
+      "label": "Ceuma V · Sala 312"
+    },
+    {
+      "course": "Direito",
+      "shift": "Vespertino",
+      "period": "6V2",
+      "building": "Ceuma III",
+      "room": "103",
+      "label": "Ceuma III · Sala 103"
+    },
+    {
+      "course": "Direito",
+      "shift": "Matutino",
+      "period": "4M2",
+      "building": "Ceuma III",
+      "room": "201",
+      "label": "Ceuma III · Sala 201"
+    },
+    {
+      "course": "Direito",
+      "shift": "Vespertino",
+      "period": "7V1",
+      "building": "Ceuma III",
+      "room": "104",
+      "label": "Ceuma III · Sala 104"
+    },
+    {
+      "course": "Direito",
+      "shift": "Matutino",
+      "period": "5M1",
+      "building": "Ceuma V",
+      "room": "310",
+      "label": "Ceuma V · Sala 310"
+    },
+    {
+      "course": "Direito",
+      "shift": "Vespertino",
+      "period": "8V1",
+      "building": "Ceuma III",
+      "room": "201",
+      "label": "Ceuma III · Sala 201"
+    },
+    {
+      "course": "Direito",
+      "shift": "Matutino",
+      "period": "6M1",
+      "building": "Ceuma V",
+      "room": "311",
+      "label": "Ceuma V · Sala 311"
+    },
+    {
+      "course": "Direito",
+      "shift": "Vespertino",
+      "period": "8V2",
+      "building": "Ceuma III",
+      "room": "202",
+      "label": "Ceuma III · Sala 202"
+    },
+    {
+      "course": "Direito",
+      "shift": "Matutino",
+      "period": "6M2",
+      "building": "Ceuma III",
+      "room": "104",
+      "label": "Ceuma III · Sala 104"
+    },
+    {
+      "course": "Direito",
+      "shift": "Vespertino",
+      "period": "9V1",
+      "building": "Ceuma V",
+      "room": "401",
+      "label": "Ceuma V · Sala 401"
+    },
+    {
+      "course": "Direito",
+      "shift": "Matutino",
+      "period": "7M1",
+      "building": "Ceuma V",
+      "room": "401",
+      "label": "Ceuma V · Sala 401"
+    },
+    {
+      "course": "Direito",
+      "shift": "Vespertino",
+      "period": "10V1",
+      "building": "Ceuma V",
+      "room": "402",
+      "label": "Ceuma V · Sala 402"
+    },
+    {
+      "course": "Direito",
+      "shift": "Matutino",
+      "period": "8M1",
+      "building": "Ceuma V",
+      "room": "402",
+      "label": "Ceuma V · Sala 402"
+    },
+    {
+      "course": "Direito",
+      "shift": "Vespertino",
+      "period": "10V2",
+      "building": "Ceuma V",
+      "room": "403",
+      "label": "Ceuma V · Sala 403"
+    },
+    {
+      "course": "Direito",
+      "shift": "Matutino",
+      "period": "8M2",
+      "building": "Ceuma V",
+      "room": "403",
+      "label": "Ceuma V · Sala 403"
+    },
+    {
+      "course": "Direito",
+      "shift": "Matutino",
+      "period": "9M1",
+      "building": "Ceuma III",
+      "room": "202",
+      "label": "Ceuma III · Sala 202"
+    },
+    {
+      "course": "Direito",
+      "shift": "Matutino",
+      "period": "9M2",
+      "building": "Ceuma III",
+      "room": "203",
+      "label": "Ceuma III · Sala 203"
+    },
+    {
+      "course": "Direito",
+      "shift": "Matutino",
+      "period": "10M1",
+      "building": "Ceuma V",
+      "room": "404",
+      "label": "Ceuma V · Sala 404"
+    },
+    {
+      "course": "Direito",
+      "shift": "Matutino",
+      "period": "10M2",
+      "building": "Ceuma V",
+      "room": "405",
+      "label": "Ceuma V · Sala 405"
+    },
+    {
+      "course": "Direito",
+      "shift": "Noturno",
+      "period": "1N1",
+      "building": "Ceuma V",
+      "room": "307",
+      "label": "Ceuma V · Sala 307"
+    },
+    {
+      "course": "Direito",
+      "shift": "Noturno",
+      "period": "2N1",
+      "building": "Ceuma V",
+      "room": "302",
+      "label": "Ceuma V · Sala 302"
+    },
+    {
+      "course": "Direito",
+      "shift": "Noturno",
+      "period": "3N1",
+      "building": "Ceuma III",
+      "room": "101",
+      "label": "Ceuma III · Sala 101"
+    },
+    {
+      "course": "Direito",
+      "shift": "Noturno",
+      "period": "4N1",
+      "building": "Ceuma V",
+      "room": "303",
+      "label": "Ceuma V · Sala 303"
+    },
+    {
+      "course": "Direito",
+      "shift": "Noturno",
+      "period": "5N1",
+      "building": "Ceuma V",
+      "room": "304",
+      "label": "Ceuma V · Sala 304"
+    },
+    {
+      "course": "Direito",
+      "shift": "Noturno",
+      "period": "6N1",
+      "building": "Ceuma V",
+      "room": "308",
+      "label": "Ceuma V · Sala 308"
+    },
+    {
+      "course": "Direito",
+      "shift": "Noturno",
+      "period": "6N2",
+      "building": "Ceuma V",
+      "room": "309",
+      "label": "Ceuma V · Sala 309"
+    },
+    {
+      "course": "Direito",
+      "shift": "Noturno",
+      "period": "7N1",
+      "building": "Ceuma III",
+      "room": "102",
+      "label": "Ceuma III · Sala 102"
+    },
+    {
+      "course": "Direito",
+      "shift": "Noturno",
+      "period": "7N2",
+      "building": "Ceuma III",
+      "room": "103",
+      "label": "Ceuma III · Sala 103"
+    },
+    {
+      "course": "Direito",
+      "shift": "Noturno",
+      "period": "8N1",
+      "building": "Ceuma III",
+      "room": "104",
+      "label": "Ceuma III · Sala 104"
+    },
+    {
+      "course": "Direito",
+      "shift": "Noturno",
+      "period": "8N2",
+      "building": "Ceuma III",
+      "room": "201",
+      "label": "Ceuma III · Sala 201"
+    },
+    {
+      "course": "Direito",
+      "shift": "Noturno",
+      "period": "9N1",
+      "building": "Ceuma V",
+      "room": "310",
+      "label": "Ceuma V · Sala 310"
+    },
+    {
+      "course": "Direito",
+      "shift": "Noturno",
+      "period": "9N2",
+      "building": "Ceuma V",
+      "room": "311",
+      "label": "Ceuma V · Sala 311"
+    },
+    {
+      "course": "Direito",
+      "shift": "Noturno",
+      "period": "10N1",
+      "building": "Ceuma V",
+      "room": "312",
+      "label": "Ceuma V · Sala 312"
+    },
+    {
+      "course": "Direito",
+      "shift": "Noturno",
+      "period": "10N2",
+      "building": "Ceuma V",
+      "room": "401",
+      "label": "Ceuma V · Sala 401"
+    },
+    {
+      "course": "Enfermagem",
+      "shift": "Matutino",
+      "period": "1M1+ 2M1",
+      "building": "Ceuma IV",
+      "room": "107",
+      "label": "Ceuma IV · Sala 107"
+    },
+    {
+      "course": "Enfermagem",
+      "shift": "Noturno",
+      "period": "3N1+4N1",
+      "building": "Ceuma IV",
+      "room": "405",
+      "label": "Ceuma IV · Sala 405"
+    },
+    {
+      "course": "Enfermagem",
+      "shift": "Matutino",
+      "period": "3M1+4M1",
+      "building": "Ceuma III",
+      "room": "302",
+      "label": "Ceuma III · Sala 302"
+    },
+    {
+      "course": "Enfermagem",
+      "shift": "Noturno",
+      "period": "6N1",
+      "building": "Ceuma IV",
+      "room": "402",
+      "label": "Ceuma IV · Sala 402"
+    },
+    {
+      "course": "Enfermagem",
+      "shift": "Matutino",
+      "period": "5M1+6M1",
+      "building": "Ceuma III",
+      "room": "101",
+      "label": "Ceuma III · Sala 101"
+    },
+    {
+      "course": "Enfermagem",
+      "shift": "Noturno",
+      "period": "7N1",
+      "building": "Ceuma IV",
+      "room": "303",
+      "label": "Ceuma IV · Sala 303"
+    },
+    {
+      "course": "Enfermagem",
+      "shift": "Matutino",
+      "period": "7M1",
+      "building": "Ceuma IV",
+      "room": "406",
+      "label": "Ceuma IV · Sala 406"
+    },
+    {
+      "course": "Enfermagem",
+      "shift": "Noturno",
+      "period": "8N1",
+      "building": "Ceuma IV",
+      "room": "404",
+      "label": "Ceuma IV · Sala 404"
+    },
+    {
+      "course": "Enfermagem",
+      "shift": "Matutino",
+      "period": "8M1",
+      "building": "Ceuma V",
+      "room": "406",
+      "label": "Ceuma V · Sala 406"
+    },
+    {
+      "course": "Enfermagem",
+      "shift": "Noturno",
+      "period": "9N1",
+      "building": "Ceuma IV",
+      "room": "401",
+      "label": "Ceuma IV · Sala 401"
+    },
+    {
+      "course": "Enfermagem",
+      "shift": "Matutino",
+      "period": "9M1",
+      "building": "Ceuma IV",
+      "room": "305",
+      "label": "Ceuma IV · Sala 305"
+    },
+    {
+      "course": "Enfermagem",
+      "shift": "Matutino",
+      "period": "10M1",
+      "building": "Ceuma IV",
+      "room": "401",
+      "label": "Ceuma IV · Sala 401"
+    },
+    {
+      "course": "Educação Fisica - Bacharelado",
+      "shift": "Matutino",
+      "period": "1M1",
+      "building": "Ceuma II",
+      "room": "106",
+      "label": "Ceuma II · Sala 106"
+    },
+    {
+      "course": "Educação Fisica - Bacharelado",
+      "shift": "Noturno",
+      "period": "5N1",
+      "building": "Centro Olímpico",
+      "room": "102",
+      "label": "Centro Olímpico · Sala 102"
+    },
+    {
+      "course": "Educação Fisica - Bacharelado",
+      "shift": "Matutino",
+      "period": "4M1",
+      "building": "Ceuma III",
+      "room": "304",
+      "label": "Ceuma III · Sala 304"
+    },
+    {
+      "course": "Educação Fisica - Bacharelado",
+      "shift": "Noturno",
+      "period": "6N1",
+      "building": "Centro Olímpico",
+      "room": "103",
+      "label": "Centro Olímpico · Sala 103"
+    },
+    {
+      "course": "Educação Fisica - Bacharelado",
+      "shift": "Matutino",
+      "period": "5M1",
+      "building": "Centro Olímpico",
+      "room": "102",
+      "label": "Centro Olímpico · Sala 102"
+    },
+    {
+      "course": "Educação Fisica - Bacharelado",
+      "shift": "Noturno",
+      "period": "7N1",
+      "building": "Centro Olímpico",
+      "room": "201",
+      "label": "Centro Olímpico · Sala 201"
+    },
+    {
+      "course": "Educação Fisica - Bacharelado",
+      "shift": "Matutino",
+      "period": "6M1",
+      "building": "Centro Olímpico",
+      "room": "103",
+      "label": "Centro Olímpico · Sala 103"
+    },
+    {
+      "course": "Educação Fisica - Bacharelado",
+      "shift": "Matutino",
+      "period": "8M1",
+      "building": "Centro Olímpico",
+      "room": "201",
+      "label": "Centro Olímpico · Sala 201"
+    },
+    {
+      "course": "Educação Fisica - Licenciatura",
+      "shift": "Matutino",
+      "period": "1M1",
+      "building": "Ceuma II",
+      "room": "107",
+      "label": "Ceuma II · Sala 107"
+    },
+    {
+      "course": "Educação Fisica - Licenciatura",
+      "shift": "Noturno",
+      "period": "5N1+7N1+ 8N1",
+      "building": "Centro Olímpico",
+      "room": "202",
+      "label": "Centro Olímpico · Sala 202"
+    },
+    {
+      "course": "Educação Fisica - Licenciatura",
+      "shift": "Matutino",
+      "period": "4M1",
+      "building": "Ceuma II",
+      "room": "101",
+      "label": "Ceuma II · Sala 101"
+    },
+    {
+      "course": "Educação Fisica - Licenciatura",
+      "shift": "Matutino",
+      "period": "5M1",
+      "building": "Centro Olímpico",
+      "room": "202",
+      "label": "Centro Olímpico · Sala 202"
+    },
+    {
+      "course": "Educação Fisica - Licenciatura",
+      "shift": "Matutino",
+      "period": "6M1",
+      "building": "Centro Olímpico",
+      "room": "203",
+      "label": "Centro Olímpico · Sala 203"
+    },
+    {
+      "course": "Engenharia Civil",
+      "shift": "Matutino",
+      "period": "1M1+ 2M1",
+      "building": "Ceuma IV",
+      "room": "404",
+      "label": "Ceuma IV · Sala 404"
+    },
+    {
+      "course": "Engenharia Civil",
+      "shift": "Noturno",
+      "period": "1N1",
+      "building": "Ceuma IV",
+      "room": "103",
+      "label": "Ceuma IV · Sala 103"
+    },
+    {
+      "course": "Engenharia Civil",
+      "shift": "Matutino",
+      "period": "3M1+ 4M1",
+      "building": "Ceuma IV",
+      "room": "402",
+      "label": "Ceuma IV · Sala 402"
+    },
+    {
+      "course": "Engenharia Civil",
+      "shift": "Noturno",
+      "period": "5N1+6N1",
+      "building": "Ceuma III",
+      "room": "303",
+      "label": "Ceuma III · Sala 303"
+    },
+    {
+      "course": "Engenharia Civil",
+      "shift": "Matutino",
+      "period": "5M1+6M1",
+      "building": "Ceuma IV",
+      "room": "102",
+      "label": "Ceuma IV · Sala 102"
+    },
+    {
+      "course": "Engenharia Civil",
+      "shift": "Noturno",
+      "period": "7N1",
+      "building": "Ceuma IV",
+      "room": "403",
+      "label": "Ceuma IV · Sala 403"
+    },
+    {
+      "course": "Engenharia Civil",
+      "shift": "Matutino",
+      "period": "8M1",
+      "building": "Ceuma III",
+      "room": "301",
+      "label": "Ceuma III · Sala 301"
+    },
+    {
+      "course": "Engenharia Civil",
+      "shift": "Noturno",
+      "period": "8N1",
+      "building": "Ceuma IV",
+      "room": "202",
+      "label": "Ceuma IV · Sala 202"
+    },
+    {
+      "course": "Engenharia Civil",
+      "shift": "Matutino",
+      "period": "9M1",
+      "building": "Ceuma V",
+      "room": "301",
+      "label": "Ceuma V · Sala 301"
+    },
+    {
+      "course": "Engenharia Civil",
+      "shift": "Noturno",
+      "period": "9N1",
+      "building": "Ceuma V",
+      "room": "301",
+      "label": "Ceuma V · Sala 301"
+    },
+    {
+      "course": "Engenharia Civil",
+      "shift": "Matutino",
+      "period": "10M1",
+      "building": "Ceuma V",
+      "room": "412",
+      "label": "Ceuma V · Sala 412"
+    },
+    {
+      "course": "Engenharia Civil",
+      "shift": "Noturno",
+      "period": "10N1",
+      "building": "Ceuma IV",
+      "room": "203",
+      "label": "Ceuma IV · Sala 203"
+    },
+    {
+      "course": "Engenharia Civil",
+      "shift": "Noturno",
+      "period": "10N2",
+      "building": "Ceuma V",
+      "room": "402",
+      "label": "Ceuma V · Sala 402"
+    },
+    {
+      "course": "Engenharia Ambiental",
+      "shift": "Noturno",
+      "period": "5N1+ 6N1",
+      "building": "Ceuma II",
+      "room": "106",
+      "label": "Ceuma II · Sala 106"
+    },
+    {
+      "course": "Engenharia Ambiental",
+      "shift": "Noturno",
+      "period": "7N1+8N1",
+      "building": "Ceuma II",
+      "room": "107",
+      "label": "Ceuma II · Sala 107"
+    },
+    {
+      "course": "Engenharia Ambiental",
+      "shift": "Noturno",
+      "period": "10N1",
+      "building": "Ceuma II",
+      "room": "108",
+      "label": "Ceuma II · Sala 108"
+    },
+    {
+      "course": "Engenharia Computação",
+      "shift": "Matutino",
+      "period": "1M1+2M1",
+      "building": "Ceuma II",
+      "room": "204",
+      "label": "Ceuma II · Sala 204"
+    },
+    {
+      "course": "Engenharia Computação",
+      "shift": "Noturno",
+      "period": "3N1+ 4N1",
+      "building": "Ceuma II",
+      "room": "202",
+      "label": "Ceuma II · Sala 202"
+    },
+    {
+      "course": "Engenharia Computação",
+      "shift": "Matutino",
+      "period": "3M1+ 4M1",
+      "building": "Ceuma I",
+      "room": "302",
+      "label": "Ceuma I · Sala 302"
+    },
+    {
+      "course": "Engenharia Computação",
+      "shift": "Noturno",
+      "period": "5N1+6N1",
+      "building": "Ceuma II",
+      "room": "304",
+      "label": "Ceuma II · Sala 304"
+    },
+    {
+      "course": "Engenharia Computação",
+      "shift": "Matutino",
+      "period": "5M1+ 6M1",
+      "building": "Ceuma IV",
+      "room": "101",
+      "label": "Ceuma IV · Sala 101"
+    },
+    {
+      "course": "Engenharia Computação",
+      "shift": "Noturno",
+      "period": "7N1",
+      "building": "Ceuma II",
+      "room": "204",
+      "label": "Ceuma II · Sala 204"
+    },
+    {
+      "course": "Engenharia Computação",
+      "shift": "Noturno",
+      "period": "9N1",
+      "building": "Ceuma II",
+      "room": "205",
+      "label": "Ceuma II · Sala 205"
+    },
+    {
+      "course": "Engenharia Computação",
+      "shift": "Noturno",
+      "period": "10N1",
+      "building": "Ceuma II",
+      "room": "302",
+      "label": "Ceuma II · Sala 302"
+    },
+    {
+      "course": "Engenharia Mecânica",
+      "shift": "Matutino",
+      "period": "3M1+4M1",
+      "building": "Ceuma II",
+      "room": "108",
+      "label": "Ceuma II · Sala 108"
+    },
+    {
+      "course": "Engenharia Mecânica",
+      "shift": "Noturno",
+      "period": "4N1",
+      "building": "Ceuma I",
+      "room": "205",
+      "label": "Ceuma I · Sala 205"
+    },
+    {
+      "course": "Engenharia Mecânica",
+      "shift": "Noturno",
+      "period": "5N1+6N1",
+      "building": "Ceuma V",
+      "room": "403",
+      "label": "Ceuma V · Sala 403"
+    },
+    {
+      "course": "Engenharia Mecânica",
+      "shift": "Noturno",
+      "period": "7N1",
+      "building": "Ceuma V",
+      "room": "404",
+      "label": "Ceuma V · Sala 404"
+    },
+    {
+      "course": "Engenharia Mecânica",
+      "shift": "Noturno",
+      "period": "8N1",
+      "building": "Ceuma I",
+      "room": "305",
+      "label": "Ceuma I · Sala 305"
+    },
+    {
+      "course": "Engenharia Mecânica",
+      "shift": "Noturno",
+      "period": "10N1",
+      "building": "Ceuma I",
+      "room": "307",
+      "label": "Ceuma I · Sala 307"
+    },
+    {
+      "course": "Engenharia Produção",
+      "shift": "Noturno",
+      "period": "5N1 + 6N1",
+      "building": "Ceuma I",
+      "room": "202",
+      "label": "Ceuma I · Sala 202"
+    },
+    {
+      "course": "Engenharia Produção",
+      "shift": "Noturno",
+      "period": "7N1",
+      "building": "Ceuma I",
+      "room": "203",
+      "label": "Ceuma I · Sala 203"
+    },
+    {
+      "course": "Engenharia Produção",
+      "shift": "Noturno",
+      "period": "10N1",
+      "building": "Ceuma I",
+      "room": "204",
+      "label": "Ceuma I · Sala 204"
+    },
+    {
+      "course": "Engenharia Eletrica",
+      "shift": "Noturno",
+      "period": "5N1+6N1",
+      "building": "Ceuma IV",
+      "room": "201",
+      "label": "Ceuma IV · Sala 201"
+    },
+    {
+      "course": "Engenharia Eletrica",
+      "shift": "Noturno",
+      "period": "8N1",
+      "building": "Ceuma II",
+      "room": "103",
+      "label": "Ceuma II · Sala 103"
+    },
+    {
+      "course": "Engenharia Eletrica",
+      "shift": "Noturno",
+      "period": "9N1",
+      "building": "Ceuma IV",
+      "room": "206",
+      "label": "Ceuma IV · Sala 206"
+    },
+    {
+      "course": "Engenharia Eletrica",
+      "shift": "Noturno",
+      "period": "10N1",
+      "building": "Ceuma II",
+      "room": "105",
+      "label": "Ceuma II · Sala 105"
+    },
+    {
+      "course": "Estética",
+      "shift": "Noturno",
+      "period": "3N1+4N1",
+      "building": "Ceuma V",
+      "room": "409",
+      "label": "Ceuma V · Sala 409"
+    },
+    {
+      "course": "Estética",
+      "shift": "Noturno",
+      "period": "5N1+6N1",
+      "building": "Ceuma V",
+      "room": "410",
+      "label": "Ceuma V · Sala 410"
+    },
+    {
+      "course": "Estética",
+      "shift": "Noturno",
+      "period": "7N1",
+      "building": "Ceuma V",
+      "room": "408",
+      "label": "Ceuma V · Sala 408"
+    },
+    {
+      "course": "Farmácia",
+      "shift": "Matutino",
+      "period": "1M1+ 2M1",
+      "building": "Ceuma III",
+      "room": "402",
+      "label": "Ceuma III · Sala 402"
+    },
+    {
+      "course": "Farmácia",
+      "shift": "Noturno",
+      "period": "3N1+4N1",
+      "building": "Ceuma IV",
+      "room": "204",
+      "label": "Ceuma IV · Sala 204"
+    },
+    {
+      "course": "Farmácia",
+      "shift": "Matutino",
+      "period": "3M1+4M1",
+      "building": "Ceuma V",
+      "room": "306",
+      "label": "Ceuma V · Sala 306"
+    },
+    {
+      "course": "Farmácia",
+      "shift": "Noturno",
+      "period": "7N1",
+      "building": "Ceuma IV",
+      "room": "205",
+      "label": "Ceuma IV · Sala 205"
+    },
+    {
+      "course": "Farmácia",
+      "shift": "Vespertino",
+      "period": "5V1+6V1",
+      "building": "Ceuma IV",
+      "room": "201",
+      "label": "Ceuma IV · Sala 201"
+    },
+    {
+      "course": "Farmácia",
+      "shift": "Vespertino",
+      "period": "8V1",
+      "building": "Ceuma III",
+      "room": "303",
+      "label": "Ceuma III · Sala 303"
+    },
+    {
+      "course": "Farmácia",
+      "shift": "Vespertino",
+      "period": "8V2",
+      "building": "Ceuma III",
+      "room": "304",
+      "label": "Ceuma III · Sala 304"
+    },
+    {
+      "course": "Farmácia",
+      "shift": "Vespertino",
+      "period": "9V1",
+      "building": "Ceuma IV",
+      "room": "302",
+      "label": "Ceuma IV · Sala 302"
+    },
+    {
+      "course": "Farmácia",
+      "shift": "Vespertino",
+      "period": "10V1",
+      "building": "Ceuma V",
+      "room": "302",
+      "label": "Ceuma V · Sala 302"
+    },
+    {
+      "course": "Fisioterapia",
+      "shift": "Matutino",
+      "period": "1M1 +2M1",
+      "building": "Ceuma IV",
+      "room": "204",
+      "label": "Ceuma IV · Sala 204"
+    },
+    {
+      "course": "Fisioterapia",
+      "shift": "Vespertino",
+      "period": "3V1",
+      "building": "Ceuma IV",
+      "room": "103",
+      "label": "Ceuma IV · Sala 103"
+    },
+    {
+      "course": "Fisioterapia",
+      "shift": "Matutino",
+      "period": "3M1+4M1",
+      "building": "Ceuma IV",
+      "room": "202",
+      "label": "Ceuma IV · Sala 202"
+    },
+    {
+      "course": "Fisioterapia",
+      "shift": "Vespertino",
+      "period": "4V1 + 5V1",
+      "building": "Ceuma IV",
+      "room": "104",
+      "label": "Ceuma IV · Sala 104"
+    },
+    {
+      "course": "Fisioterapia",
+      "shift": "Matutino",
+      "period": "6M1",
+      "building": "Ceuma IV",
+      "room": "203",
+      "label": "Ceuma IV · Sala 203"
+    },
+    {
+      "course": "Fisioterapia",
+      "shift": "Vespertino",
+      "period": "8V1",
+      "building": "Ceuma IV",
+      "room": "105",
+      "label": "Ceuma IV · Sala 105"
+    },
+    {
+      "course": "Fisioterapia",
+      "shift": "Matutino",
+      "period": "7M1",
+      "building": "Ceuma IV",
+      "room": "307",
+      "label": "Ceuma IV · Sala 307"
+    },
+    {
+      "course": "Fisioterapia",
+      "shift": "Vespertino",
+      "period": "9V1",
+      "building": "Ceuma IV",
+      "room": "106",
+      "label": "Ceuma IV · Sala 106"
+    },
+    {
+      "course": "Fisioterapia",
+      "shift": "Matutino",
+      "period": "8M1",
+      "building": "Ceuma IV",
+      "room": "205",
+      "label": "Ceuma IV · Sala 205"
+    },
+    {
+      "course": "Fisioterapia",
+      "shift": "Vespertino",
+      "period": "10V1",
+      "building": "Ceuma IV",
+      "room": "107",
+      "label": "Ceuma IV · Sala 107"
+    },
+    {
+      "course": "Fisioterapia",
+      "shift": "Matutino",
+      "period": "9M1",
+      "building": "Ceuma IV",
+      "room": "306",
+      "label": "Ceuma IV · Sala 306"
+    },
+    {
+      "course": "Fonoaudiologia",
+      "shift": "Matutino",
+      "period": "3M1+4M1",
+      "building": "Ceuma IV",
+      "room": "304",
+      "label": "Ceuma IV · Sala 304"
+    },
+    {
+      "course": "Fonoaudiologia",
+      "shift": "Vespertino",
+      "period": "6V1",
+      "building": "Ceuma II",
+      "room": "205",
+      "label": "Ceuma II · Sala 205"
+    },
+    {
+      "course": "Fonoaudiologia",
+      "shift": "Matutino",
+      "period": "5M1+6M1",
+      "building": "Ceuma II",
+      "room": "303",
+      "label": "Ceuma II · Sala 303"
+    },
+    {
+      "course": "Fonoaudiologia",
+      "shift": "Vespertino",
+      "period": "7V1",
+      "building": "Ceuma II",
+      "room": "206",
+      "label": "Ceuma II · Sala 206"
+    },
+    {
+      "course": "Fonoaudiologia",
+      "shift": "Matutino",
+      "period": "7M1",
+      "building": "Ceuma II",
+      "room": "207",
+      "label": "Ceuma II · Sala 207"
+    },
+    {
+      "course": "Fonoaudiologia",
+      "shift": "Vespertino",
+      "period": "8V1",
+      "building": "Ceuma II",
+      "room": "207",
+      "label": "Ceuma II · Sala 207"
+    },
+    {
+      "course": "Fonoaudiologia",
+      "shift": "Matutino",
+      "period": "8M1",
+      "building": "Ceuma II",
+      "room": "301",
+      "label": "Ceuma II · Sala 301"
+    },
+    {
+      "course": "Jornalismo",
+      "shift": "Vespertino",
+      "period": "1V1+6 V1",
+      "building": "Ceuma IV",
+      "room": "402",
+      "label": "Ceuma IV · Sala 402"
+    },
+    {
+      "course": "Jornalismo",
+      "shift": "Noturno",
+      "period": "1N1+6N1",
+      "building": "Ceuma IV",
+      "room": "107",
+      "label": "Ceuma IV · Sala 107"
+    },
+    {
+      "course": "Jornalismo",
+      "shift": "Vespertino",
+      "period": "4V1+ 5V1",
+      "building": "Ceuma IV",
+      "room": "206",
+      "label": "Ceuma IV · Sala 206"
+    },
+    {
+      "course": "Jornalismo",
+      "shift": "Noturno",
+      "period": "3N1+4N1 +5N1",
+      "building": "Ceuma V",
+      "room": "306",
+      "label": "Ceuma V · Sala 306"
+    },
+    {
+      "course": "Jornalismo",
+      "shift": "Vespertino",
+      "period": "7V1",
+      "building": "Ceuma IV",
+      "room": "301",
+      "label": "Ceuma IV · Sala 301"
+    },
+    {
+      "course": "Jornalismo",
+      "shift": "Noturno",
+      "period": "7N1",
+      "building": "Ceuma II",
+      "room": "206",
+      "label": "Ceuma II · Sala 206"
+    },
+    {
+      "course": "Jornalismo",
+      "shift": "Vespertino",
+      "period": "8V1",
+      "building": "Ceuma IV",
+      "room": "304",
+      "label": "Ceuma IV · Sala 304"
+    },
+    {
+      "course": "Nutrição",
+      "shift": "Matutino",
+      "period": "1M1",
+      "building": "Ceuma I",
+      "room": "206",
+      "label": "Ceuma I · Sala 206"
+    },
+    {
+      "course": "Nutrição",
+      "shift": "Vespertino",
+      "period": "3V1+4V1",
+      "building": "Ceuma II",
+      "room": "301",
+      "label": "Ceuma II · Sala 301"
+    },
+    {
+      "course": "Nutrição",
+      "shift": "Matutino",
+      "period": "5M1+ 6M1",
+      "building": "Ceuma I",
+      "room": "304",
+      "label": "Ceuma I · Sala 304"
+    },
+    {
+      "course": "Nutrição",
+      "shift": "Vespertino",
+      "period": "8V1",
+      "building": "Ceuma II",
+      "room": "302",
+      "label": "Ceuma II · Sala 302"
+    },
+    {
+      "course": "Nutrição",
+      "shift": "Matutino",
+      "period": "7M1",
+      "building": "Ceuma I",
+      "room": "301",
+      "label": "Ceuma I · Sala 301"
+    },
+    {
+      "course": "Psicologia",
+      "shift": "Matutino",
+      "period": "1M1",
+      "building": "Ceuma III",
+      "room": "401",
+      "label": "Ceuma III · Sala 401"
+    },
+    {
+      "course": "Psicologia",
+      "shift": "Noturno",
+      "period": "1N1",
+      "building": "Ceuma III",
+      "room": "401",
+      "label": "Ceuma III · Sala 401"
+    },
+    {
+      "course": "Psicologia",
+      "shift": "Matutino",
+      "period": "2M1",
+      "building": "Ceuma V",
+      "room": "309",
+      "label": "Ceuma V · Sala 309"
+    },
+    {
+      "course": "Psicologia",
+      "shift": "Noturno",
+      "period": "2N1",
+      "building": "Ceuma IV",
+      "room": "307",
+      "label": "Ceuma IV · Sala 307"
+    },
+    {
+      "course": "Psicologia",
+      "shift": "Matutino",
+      "period": "3M1",
+      "building": "Ceuma V",
+      "room": "408",
+      "label": "Ceuma V · Sala 408"
+    },
+    {
+      "course": "Psicologia",
+      "shift": "Noturno",
+      "period": "4N1",
+      "building": "Ceuma IV",
+      "room": "304",
+      "label": "Ceuma IV · Sala 304"
+    },
+    {
+      "course": "Psicologia",
+      "shift": "Matutino",
+      "period": "4M1",
+      "building": "Ceuma IV",
+      "room": "405",
+      "label": "Ceuma IV · Sala 405"
+    },
+    {
+      "course": "Psicologia",
+      "shift": "Noturno",
+      "period": "6N1",
+      "building": "Ceuma IV",
+      "room": "305",
+      "label": "Ceuma IV · Sala 305"
+    },
+    {
+      "course": "Psicologia",
+      "shift": "Matutino",
+      "period": "5M1",
+      "building": "Ceuma V",
+      "room": "305",
+      "label": "Ceuma V · Sala 305"
+    },
+    {
+      "course": "Psicologia",
+      "shift": "Noturno",
+      "period": "7N1",
+      "building": "Ceuma IV",
+      "room": "306",
+      "label": "Ceuma IV · Sala 306"
+    },
+    {
+      "course": "Psicologia",
+      "shift": "Matutino",
+      "period": "6M1",
+      "building": "Ceuma V",
+      "room": "411",
+      "label": "Ceuma V · Sala 411"
+    },
+    {
+      "course": "Psicologia",
+      "shift": "Noturno",
+      "period": "8N1",
+      "building": "Ceuma IV",
+      "room": "406",
+      "label": "Ceuma IV · Sala 406"
+    },
+    {
+      "course": "Psicologia",
+      "shift": "Matutino",
+      "period": "7M1",
+      "building": "Ceuma IV",
+      "room": "206",
+      "label": "Ceuma IV · Sala 206"
+    },
+    {
+      "course": "Psicologia",
+      "shift": "Noturno",
+      "period": "9N1",
+      "building": "Ceuma IV",
+      "room": "301",
+      "label": "Ceuma IV · Sala 301"
+    },
+    {
+      "course": "Psicologia",
+      "shift": "Matutino",
+      "period": "8M1",
+      "building": "Ceuma II",
+      "room": "304",
+      "label": "Ceuma II · Sala 304"
+    },
+    {
+      "course": "Psicologia",
+      "shift": "Noturno",
+      "period": "10N1",
+      "building": "Ceuma IV",
+      "room": "302",
+      "label": "Ceuma IV · Sala 302"
+    },
+    {
+      "course": "Psicologia",
+      "shift": "Matutino",
+      "period": "8M2",
+      "building": "Ceuma V",
+      "room": "407",
+      "label": "Ceuma V · Sala 407"
+    },
+    {
+      "course": "Psicologia",
+      "shift": "Matutino",
+      "period": "9M1",
+      "building": "Ceuma II",
+      "room": "302",
+      "label": "Ceuma II · Sala 302"
+    },
+    {
+      "course": "Psicologia",
+      "shift": "Matutino",
+      "period": "10M1",
+      "building": "Ceuma III",
+      "room": "303",
+      "label": "Ceuma III · Sala 303"
+    },
+    {
+      "course": "Psicologia",
+      "shift": "Vespertino",
+      "period": "1V1",
+      "building": "Ceuma III",
+      "room": "401",
+      "label": "Ceuma III · Sala 401"
+    },
+    {
+      "course": "Psicologia",
+      "shift": "Vespertino",
+      "period": "4V1",
+      "building": "Ceuma V",
+      "room": "301",
+      "label": "Ceuma V · Sala 301"
+    },
+    {
+      "course": "Publicidade e Propaganda",
+      "shift": "Matutino",
+      "period": "1M1+2m1",
+      "building": "Ceuma I",
+      "room": "207",
+      "label": "Ceuma I · Sala 207"
+    },
+    {
+      "course": "Publicidade e Propaganda",
+      "shift": "Noturno",
+      "period": "3N1+4N1",
+      "building": "Ceuma V",
+      "room": "405",
+      "label": "Ceuma V · Sala 405"
+    },
+    {
+      "course": "Publicidade e Propaganda",
+      "shift": "Matutino",
+      "period": "3M1+4m1",
+      "building": "Ceuma I",
+      "room": "305",
+      "label": "Ceuma I · Sala 305"
+    },
+    {
+      "course": "Publicidade e Propaganda",
+      "shift": "Noturno",
+      "period": "7N1",
+      "building": "Ceuma I",
+      "room": "304",
+      "label": "Ceuma I · Sala 304"
+    },
+    {
+      "course": "Publicidade e Propaganda",
+      "shift": "Matutino",
+      "period": "5M1+6m1",
+      "building": "Ceuma IV",
+      "room": "106",
+      "label": "Ceuma IV · Sala 106"
+    },
+    {
+      "course": "Publicidade e Propaganda",
+      "shift": "Matutino",
+      "period": "7M1",
+      "building": "Ceuma I",
+      "room": "306",
+      "label": "Ceuma I · Sala 306"
+    },
+    {
+      "course": "Tecnologia em Gastronomia",
+      "shift": "Noturno",
+      "period": "5N1",
+      "building": "Ceuma I",
+      "room": "207",
+      "label": "Ceuma I · Sala 207"
+    },
+    {
+      "course": "Sistema de Informação",
+      "shift": "Noturno",
+      "period": "7N1",
+      "building": "Ceuma II",
+      "room": "207",
+      "label": "Ceuma II · Sala 207"
+    },
+    {
+      "course": "Sistema de Informação",
+      "shift": "Noturno",
+      "period": "8N1",
+      "building": "Ceuma II",
+      "room": "301",
+      "label": "Ceuma II · Sala 301"
+    }
+  ]
+}

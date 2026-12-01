@@ -66,5 +66,6 @@ export default async function MapPage({ searchParams }: { searchParams: Params }
         </li>
       )}</ul>
     </section> : null}
+    <Link href="/mapa/demonstracao" className="text-link">Abrir protótipo de navegação</Link>
   </div>;
 }
