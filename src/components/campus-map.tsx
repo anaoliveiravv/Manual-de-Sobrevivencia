@@ -5,9 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Copy, MapPin, LocateFixed, Route } from "lucide-react";
-import campusImage from "@/assets/campus.png";
 import floorMapImage from "@/assets/mapa-terreo.svg";
-import { campusAreas, getCampusArea, type CampusLocation } from "@/data/catalog";
+import type { CampusLocation } from "@/data/catalog";
 import { decodePlusCode, encodePlusCode } from "@/lib/plus-code";
 import {
   calculateTerreoRoute,
@@ -22,14 +21,12 @@ const floors = ["Todos", "Subsolo", "Térreo", "Sobreloja", "1º Andar", "2º An
 type Props = {
   locations: CampusLocation[];
   selectedId?: string;
-  selectedArea: string;
 };
 
-export function CampusMap({ locations, selectedId, selectedArea }: Props) {
+export function CampusMap({ locations, selectedId }: Props) {
   const router = useRouter();
   const [building, setBuilding] = useState("Todos");
   const [floor, setFloor] = useState("Todos");
-  const [imageFailed, setImageFailed] = useState(false);
   const [userPlusCode, setUserPlusCode] = useState("");
   const [feedback, setFeedback] = useState("");
   const [locating, setLocating] = useState(false);
@@ -40,14 +37,12 @@ export function CampusMap({ locations, selectedId, selectedArea }: Props) {
   const [trackingWarning, setTrackingWarning] = useState("");
   const watchId = useRef<number | null>(null);
   const selected = locations.find(({ id }) => id === selectedId);
-  const areaLocations = locations.filter((location) => getCampusArea(location) === selectedArea);
-  const floorLocations = areaLocations.filter((location) =>
+  const floorLocations = locations.filter((location) =>
     location.svgPinId &&
     location.svgCoords &&
     (building === "Todos" || location.building === building) &&
     (floor === "Todos" || location.floor === floor),
   );
-  const mappedLocations = areaLocations.filter((location) => location.mapCoords);
   const activeRoute = routeOrigin && routeDestination
     ? calculateTerreoRoute(routeOrigin, routeDestination, floorLocations, userSvgPos)
     : null;
@@ -59,20 +54,10 @@ export function CampusMap({ locations, selectedId, selectedArea }: Props) {
   function selectLocation(location: CampusLocation) {
     const params = new URLSearchParams(window.location.search);
     params.set("local", location.id);
-    params.set("area", getCampusArea(location));
     router.replace(`/mapa?${params.toString()}`, { scroll: false });
     if (location.svgCoords && floorLocations.some(({ id }) => id === location.id) && routeOrigin && !routeDestination) {
       setRouteDestination(location.id);
     }
-  }
-
-  function selectArea(area: string) {
-    const params = new URLSearchParams(window.location.search);
-    params.set("area", area);
-    const firstLocation = locations.find((location) => getCampusArea(location) === area);
-    if (firstLocation) params.set("local", firstLocation.id);
-    else params.delete("local");
-    router.replace(`/mapa?${params.toString()}`, { scroll: false });
   }
 
   async function copyPlusCode() {
@@ -162,52 +147,6 @@ export function CampusMap({ locations, selectedId, selectedArea }: Props) {
   const userArea = userPlusCode ? decodePlusCode(userPlusCode) : undefined;
 
   return <div className="campus-map">
-    <nav className="campus-area-filter" aria-label="Filtrar por área do campus">
-      {campusAreas.map(({ id, name }) => <button
-        key={id}
-        type="button"
-        className="secondary"
-        aria-current={selectedArea === id ? "true" : undefined}
-        onClick={() => selectArea(id)}
-      >{name}</button>)}
-    </nav>
-    <section className="campus-map-section" aria-labelledby="external-map-title">
-      <div className="campus-map-heading">
-        <h2 id="external-map-title">Visão externa · Campus</h2>
-        <p>Selecione um pino para consultar o código da entrada.</p>
-      </div>
-      <div className={`campus-map-canvas${imageFailed ? " campus-map-fallback" : ""}`} role="group" aria-label="Mapa externo do campus">
-        {!imageFailed ? <Image
-          src={campusImage}
-          alt="Planta externa do campus"
-          fill
-          sizes="(max-width: 46rem) 100vw, 46rem"
-          onError={() => setImageFailed(true)}
-          className="campus-map-image"
-        /> : <div className="campus-map-schematic" aria-hidden="true">
-          <span className="schematic-green" />
-          <span className="schematic-block schematic-block-one">Prédio I</span>
-          <span className="schematic-block schematic-block-two">Prédio II</span>
-          <span className="schematic-block schematic-block-three">Prédio III</span>
-          <span className="schematic-block schematic-block-four">Prédio IV</span>
-          <span className="schematic-block schematic-block-five">Prédio V</span>
-          <span className="schematic-patio">Pátio Principal</span>
-        </div>}
-        {mappedLocations.map((location) => <button
-          key={location.id}
-          type="button"
-          className="campus-map-pin"
-          style={{ left: `${location.mapCoords?.x}%`, top: `${location.mapCoords?.y}%` }}
-          aria-label={`Selecionar ${location.name}`}
-          aria-current={selected?.id === location.id ? "true" : undefined}
-          onClick={() => selectLocation(location)}
-        >
-          <MapPin size={20} aria-hidden="true" />
-          <span>{location.name}</span>
-        </button>)}
-      </div>
-    </section>
-
     <section className="campus-map-section" aria-labelledby="floor-map-title">
       <div className="campus-map-heading">
         <h2 id="floor-map-title">Navegação interativa · Térreo</h2>

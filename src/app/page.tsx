@@ -1,5 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
-import { Accessibility, Building2, DoorOpen, FlaskConical } from "lucide-react";
+import { Accessibility, ArrowRight, Building2, DoorOpen, FlaskConical, Map, Settings } from "lucide-react";
+import campus from "@/assets/campus.png";
 import { getFeaturedLocations } from "@/data/catalog";
 import { SearchForm } from "@/components/search-form";
 import { LocationList } from "@/components/ui";
@@ -9,19 +11,31 @@ const shortcuts = [
   { name: "Laboratórios", icon: FlaskConical, href: "/buscar?categoria=laboratorios" },
   { name: "Setores", icon: Building2, href: "/buscar?categoria=setores" },
   { name: "Banheiros", icon: Accessibility, href: "/buscar?categoria=banheiros" },
+  { name: "Serviços", icon: Settings, href: "/buscar?categoria=servicos" },
+  { name: "Mapa", icon: Map, href: "/mapa" },
 ];
 
 export default function Home() {
   return <div className="wrap page home">
-    <section aria-labelledby="home-title">
-      <div className="page-intro">
-        <h1 id="home-title">Onde você quer ir?</h1>
-        <p>Encontre salas, setores e serviços da CEUMA.</p>
+    <section className="home-hero" aria-labelledby="home-title">
+      <div className="home-hero-main">
+        <div className="home-hero-copy">
+          <h1 id="home-title">Onde você <span>quer ir?</span></h1>
+          <p>Encontre salas, setores e serviços da CEUMA.</p>
+        </div>
+        <Image
+          className="home-hero-image"
+          src={campus}
+          alt=""
+          sizes="(min-width: 62rem) 420px, 42vw"
+          fetchPriority="high"
+          loading="eager"
+        />
       </div>
-      <SearchForm action="/buscar" />
+      <SearchForm action="/buscar" placeholder="Ex.: Laboratório de Informática" />
     </section>
     <section className="section" aria-labelledby="categories-title">
-      <h2 id="categories-title">Categorias</h2>
+      <h2 id="categories-title">Acesso rápido</h2>
       <div className="shortcut-grid">{shortcuts.map(({ name, icon: Icon, href }) =>
         <Link href={href} key={name} className="shortcut">
           <span><Icon size={22} aria-hidden="true" /></span>
@@ -30,7 +44,10 @@ export default function Home() {
       )}</div>
     </section>
     <section className="section" aria-labelledby="useful-title">
-      <h2 id="useful-title">Locais úteis</h2>
+      <div className="section-heading">
+        <h2 id="useful-title">Locais úteis</h2>
+        <Link href="/buscar" className="text-link">Ver todos <ArrowRight size={16} aria-hidden="true" /></Link>
+      </div>
       <LocationList locations={getFeaturedLocations().slice(0, 3)} />
     </section>
   </div>;
