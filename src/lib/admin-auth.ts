@@ -1,14 +1,14 @@
 import "server-only";
 import { notFound } from "next/navigation";
 
-type AdminSession = {
+export type AdminSession = {
   userId: string;
   role: "admin" | "visitor";
 };
 
 // A future provider must verify the server session and read the assigned role
 // from trusted storage. Without a provider, all privileged requests are denied.
-async function getVerifiedSession(): Promise<AdminSession | null> {
+export async function getVerifiedSession(): Promise<AdminSession | null> {
   return null;
 }
 
