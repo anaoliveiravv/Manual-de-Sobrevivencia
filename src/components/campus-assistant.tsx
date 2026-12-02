@@ -100,7 +100,9 @@ export function CampusAssistant() {
   const nextId = useRef(1);
   const messagesEnd = useRef<HTMLDivElement>(null);
 
-  useEffect(() => messagesEnd.current?.scrollIntoView({ behavior: "smooth", block: "end" }), [messages]);
+  useEffect(() => {
+  messagesEnd.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+}, [messages]);
 
   function submitQuestion(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
