@@ -83,7 +83,6 @@ export function CampusNavigator() {
         <div><small>DESTINO · {destinationNode.floor}</small><strong>{destinationNode.label}</strong></div>
       </div>
       {route ? <div className="route-meta"><strong>{metersLabel(route.meters)}</strong><span>·</span><span>cerca de {Math.max(1, Math.ceil(route.meters / 72))} min a pé</span></div> : <p className="route-warning">Não há uma rota {accessible ? "acessível " : ""}cadastrada entre estes pontos.</p>}
-      {accessible ? <p className="route-warning">Rota acessível demonstrativa. Rampas e elevadores deste exemplo ainda não foram verificados.</p> : null}
       {route ? <details className="route-instructions" open>
         <summary>{active ? "Instruções do percurso" : `${route.connections.length} passos no percurso`}</summary>
         <ol>{route.connections.map((connection, index) => <li key={`${connection.from}-${connection.to}`}><span>{index + 1}</span>{connection.instruction}</li>)}</ol>

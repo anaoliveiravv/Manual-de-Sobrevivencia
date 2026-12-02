@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, ChevronDown, ChevronRight, MapPin } from "lucide-react";
 import type { ReactNode } from "react";
 import { categories, getLocationAddress, type CampusLocation, type FAQ } from "@/data/catalog";
+import { LocationName } from "@/components/location-name";
 
 export function PageIntro({ title, children }: { title: string; children?: ReactNode }) {
   return <div className="page-intro"><h1>{title}</h1>{children ? <p>{children}</p> : null}</div>;
@@ -19,7 +20,7 @@ export function LocationList({ locations, from, namesOnly = false }: { locations
     return <li key={location.id}>
       <Link href={href} className="location-row">
         <span>
-          <strong>{location.name}</strong>
+          <strong><LocationName id={location.id} name={location.name} /></strong>
           {namesOnly ? null : <>
             <small>{categories[location.category]}{address ? ` · ${address}` : ""}</small>
             {location.verificationStatus !== "verified" ? <Status status={location.verificationStatus} /> : null}
@@ -35,7 +36,7 @@ export function LocationCard({ location, directory = false }: { location: Campus
   const address = getLocationAddress(location);
   return <article className="panel location-card">
     <div className="card-meta"><span>{categories[location.category]}</span><Status status={location.verificationStatus} /></div>
-    <h3>{location.name}</h3>
+    <h3><LocationName id={location.id} name={location.name} /></h3>
     <p>{location.description}</p>
     {address ? <p className="address"><MapPin size={17} aria-hidden="true" />{address}</p> : null}
     {directory ? <dl className="directory-meta">

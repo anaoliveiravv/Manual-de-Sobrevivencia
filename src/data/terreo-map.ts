@@ -72,6 +72,7 @@ export const terreoWalkways: Walkway[] = [
   { nodes: [["leste-484", 270, 484], ["banco", 277, 488]] },
   { nodes: [["leste-545", 271, 545], ["matriculas", 282, 545]] },
   { nodes: [["oeste-574", 224, 574], ["rampa-corredor", 175, 589]] },
+  { corridor: true, nodes: [["oeste-574", 224, 574], ["rampa-corredor", 175, 589], ["rampa-acesso-sul", 190, 610], ["sul-620", 221, 620], ["sul-718", 221, 718]] },
   { nodes: [["sul-809", 214, 809], ["contorno-escada", 214, 837], ["rampa-oeste", 245, 837], ["rampa-quadra", 245, 809], ["quadra", 281, 809]] },
   { nodes: [["sul-920", 232, 920], ["wc-2", 217, 920]] },
   { nodes: [["sul-980", 232, 980], ["escada-saida", 217, 980]] },

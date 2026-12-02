@@ -10,6 +10,12 @@ import {
 
 const locations = getLocations().filter((location) => location.svgCoords && location.floor === "Térreo");
 
+test("modo mobilidade não oferece acesso à biblioteca pela escada", () => {
+  assert.ok(calculateTerreoRoute("entrada-rua", "biblioteca", locations));
+  assert.equal(calculateTerreoRoute("entrada-rua", "biblioteca", locations, null, true), null);
+  assert.ok(calculateTerreoRoute("entrada-rua", "ginasio-quadra", locations, null, true));
+});
+
 test("calcula rota pelo corredor e inclui referências na ordem percorrida", () => {
   const route = calculateTerreoRoute("entrada-rua", "sala-cix", locations);
 

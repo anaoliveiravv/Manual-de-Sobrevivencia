@@ -113,11 +113,12 @@ export function projectGpsToTerreoSvg(latitude: number, longitude: number): Terr
   return nearestCorridor && corridorDistance <= 85 ? nearestCorridor : null;
 }
 
-function buildGraph() {
+function buildGraph(avoidStairs = false) {
   const nodes = new Map(nodeById);
   const adjacency = new Map<string, Link[]>([...nodes.keys()].map((id) => [id, []]));
 
   for (const edge of graphEdges) {
+    if (avoidStairs && (edge.from.startsWith("escada-") || edge.to.startsWith("escada-"))) continue;
     const from = nodes.get(edge.from);
     const to = nodes.get(edge.to);
     if (!from || !to) continue;
@@ -136,9 +137,11 @@ export function calculateTerreoRoute(
   destinationId: string,
   locations: CampusLocation[],
   currentPosition?: TerreoPoint | null,
+  avoidStairs = false,
 ): TerreoRoute | null {
   if (!originId || !destinationId || originId === destinationId) return null;
-  const { nodes, adjacency } = buildGraph();
+  if (avoidStairs && (destinationId === "biblioteca" || originId === "biblioteca")) return null;
+  const { nodes, adjacency } = buildGraph(avoidStairs);
   const endId = getTerreoAccess(destinationId);
   if (!endId || !nodes.has(endId)) return null;
   const startId = originId === CURRENT_LOCATION_ID ? CURRENT_LOCATION_ID : getTerreoAccess(originId);
@@ -156,6 +159,7 @@ export function calculateTerreoRoute(
     let snappedPoint: TerreoPoint | undefined;
     let closestDistance = Number.POSITIVE_INFINITY;
     for (const segment of corridorSegments) {
+      if (avoidStairs && (segment.from.id.startsWith("escada-") || segment.to.id.startsWith("escada-"))) continue;
       const point = closestPointOnSegment(currentPosition, segment.from, segment.to);
       const candidateDistance = distance(currentPosition, point);
       if (candidateDistance < closestDistance) {
@@ -220,6 +224,11 @@ export function calculateTerreoRoute(
     .filter((node): node is GraphNode => Boolean(node))
     .map(({ x: pointX, y: pointY }) => ({ x: pointX, y: pointY }))
     .filter((point, index, points) => index === 0 || distance(point, points[index - 1]) > 0.1));
+  if (avoidStairs && path.includes("rampa-corredor")) {
+    // Prefer the mapped main ramp when it lies on an otherwise valid route.
+    const rampIndex = routePoints.findIndex(({ x, y }) => Math.hypot(x - 175, y - 589) < 1);
+    if (rampIndex >= 0) routePoints.splice(rampIndex, 0, { x: 190, y: 610 });
+  }
   const locationById = new Map(locations.map((location) => [location.id, location]));
   const landmarkIds = new Set(path.flatMap((id) => landmarksByNode[id] ?? []));
   const waypoints = [...landmarkIds]

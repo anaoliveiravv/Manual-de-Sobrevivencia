@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { LocationName } from "@/components/location-name";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Map, MapPin, Route } from "lucide-react";
 import { categories, getLocation, getLocationAddress, getLocations } from "@/data/catalog";
@@ -30,7 +31,7 @@ export default async function LocationPage({ params, searchParams }: Props) {
   return <div className="wrap page location-page">
     <Link className="text-link back-link" href={back}><ArrowLeft size={17} aria-hidden="true" /> {fromMap ? "Voltar ao mapa" : "Voltar à busca"}</Link>
     <div className="page-intro detail-intro">
-      <h1>{location.name}</h1>
+      <h1><LocationName id={location.id} name={location.name} /></h1>
       <p>{location.description}</p>
     </div>
     {location.image ? <div className="location-photo-frame">

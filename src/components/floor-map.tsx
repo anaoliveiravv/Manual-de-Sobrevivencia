@@ -6,6 +6,8 @@ import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from 
 import floorMapImage from "@/assets/planta-terreo.svg";
 import { terreoMapBounds, terreoPlaces, type TerreoPoint } from "@/data/terreo-map";
 import type { CampusLocation } from "@/data/catalog";
+import { useLanguage } from "@/components/language-selector";
+import { translatedLocationName } from "@/components/location-name";
 
 const { width, height } = terreoMapBounds;
 const viewBox = `0 0 ${width} ${height}`;
@@ -61,11 +63,13 @@ type Props = {
   destinationId?: string;
   destinationName?: string;
   points?: TerreoPoint[];
+  largeLabels?: boolean;
   position: WalkingPosition | null;
   onSelect: (id: string) => void;
 };
 
-export function FloorMap({ locations, selectedId, destinationId, destinationName, points, position, onSelect }: Props) {
+export function FloorMap({ locations, selectedId, destinationId, destinationName, points, largeLabels, position, onSelect }: Props) {
+  const language = useLanguage();
   const dialog = useRef<HTMLDialogElement>(null);
   const preview = useRef<HTMLDivElement>(null);
   const enlarged = useRef<HTMLDivElement>(null);
@@ -133,7 +137,7 @@ export function FloorMap({ locations, selectedId, destinationId, destinationName
           aria-label={`Selecionar ${location.name}`}
           title={location.name}
           onClick={() => onSelect(location.id)}
-        ><span className="floor-place-label">{label}</span></button>;
+        ><span className="floor-place-label">{translatedLocationName(location.id, label, language)}</span></button>;
       })}
       {arrow || destinationPoint ? <svg className="floor-map-overlay floor-position-overlay" viewBox={viewBox} aria-hidden="true">
         {destinationPoint ? <g transform={`translate(${destinationPoint.x} ${destinationPoint.y})`}>
@@ -147,7 +151,7 @@ export function FloorMap({ locations, selectedId, destinationId, destinationName
     </div>;
   }
 
-  return <div className="floor-map">
+  return <div className={`floor-map${largeLabels ? " floor-map-large-labels" : ""}`}>
     <div className="floor-map-toolbar">
       <div className="floor-map-caption" role="status">
         <strong>{routeStatus}</strong>

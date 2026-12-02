@@ -4,8 +4,10 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
-import { ChevronRight, LocateFixed, Route } from "lucide-react";
+import { Accessibility, ChevronRight, LocateFixed, Route, Volume2, VolumeX } from "lucide-react";
 import { FloorMap, walkingHeading, type WalkingPosition } from "@/components/floor-map";
+import { translatedLocationName } from "@/components/location-name";
+import { useLanguage } from "@/components/language-selector";
 import { getLocationAddress, type CampusLocation } from "@/data/catalog";
 import { getTerreoAccess, terreoPlaces } from "@/data/terreo-map";
 import {
@@ -22,11 +24,16 @@ type Props = {
 };
 
 export function CampusMap({ locations, children }: Props) {
+  const language = useLanguage();
   const searchParams = useSearchParams();
   const [routeOrigin, setRouteOrigin] = useState("");
   const [isTracking, setIsTracking] = useState(false);
   const [userSvgPos, setUserSvgPos] = useState<WalkingPosition | null>(null);
   const [trackingWarning, setTrackingWarning] = useState("");
+  const [speaking, setSpeaking] = useState(false);
+  const [mobility, setMobility] = useState(false);
+  const [vision, setVision] = useState(false);
+  const [audio, setAudio] = useState(false);
   const watchId = useRef<number | null>(null);
   const instructions = useRef<HTMLDetailsElement>(null);
   const selectedId = searchParams.get("local");
@@ -35,10 +42,10 @@ export function CampusMap({ locations, children }: Props) {
   const routeLocations = locations.filter(({ id }) => getTerreoAccess(id));
   const destination = selected && getTerreoAccess(selected.id) ? selected : undefined;
   const origin = routeOrigin || defaultOrigin;
-  const activeRoute = destination ? calculateTerreoRoute(origin, destination.id, routeLocations, userSvgPos) : null;
+  const activeRoute = destination ? calculateTerreoRoute(origin, destination.id, routeLocations, userSvgPos, mobility) : null;
   const routeMessage = destination?.id === origin ? "Este local já é a origem da rota."
     : destination && origin === CURRENT_LOCATION_ID && !userSvgPos ? "Aguardando uma posição válida. Você também pode selecionar a origem manualmente."
-      : "Não há um percurso cadastrado para este local.";
+      : mobility ? "Não há percurso sem escadas cadastrado para este local." : "Não há um percurso cadastrado para este local.";
   const returnTo = searchParams.size ? `/mapa?${searchParams}` : "/mapa";
 
   function selectLocation(id: string) {
@@ -112,7 +119,32 @@ export function CampusMap({ locations, children }: Props) {
 
   useEffect(() => () => {
     if (watchId.current !== null) navigator.geolocation?.clearWatch(watchId.current);
+    window.speechSynthesis?.cancel();
   }, []);
+
+  useEffect(() => {
+    return () => { window.speechSynthesis?.cancel(); };
+  }, [origin, destination?.id]);
+
+  function toggleAudio() {
+    if (speaking) {
+      window.speechSynthesis.cancel();
+      setSpeaking(false);
+      return;
+    }
+    if (!activeRoute || !("speechSynthesis" in window)) return;
+    const speech = new SpeechSynthesisUtterance(activeRoute.steps.join(" "));
+    speech.lang = "pt-BR";
+    speech.onend = speech.onerror = () => setSpeaking(false);
+    window.speechSynthesis.cancel();
+    setSpeaking(true);
+    window.speechSynthesis.speak(speech);
+  }
+
+  function changeAudio(enabled: boolean) {
+    setAudio(enabled);
+    if (!enabled) { window.speechSynthesis?.cancel(); setSpeaking(false); }
+  }
 
   return <section className="campus-map-section" aria-label="Planta do térreo">
     <div className="map-frame">
@@ -123,13 +155,13 @@ export function CampusMap({ locations, children }: Props) {
           <label className="field">Origem
             <select value={origin} onChange={(event) => setRouteOrigin(event.target.value)} aria-label="Origem da rota">
               {isTracking ? <option value={CURRENT_LOCATION_ID}>Minha localização atual</option> : null}
-              {floorLocations.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
+              {floorLocations.map(({ id, name }) => <option key={id} value={id}>{translatedLocationName(id, name, language)}</option>)}
             </select>
           </label>
           <label className="field">Destino
             <select value={destination?.id ?? ""} onChange={(event) => selectLocation(event.target.value)} aria-label="Destino da rota">
               <option value="">Selecione o destino</option>
-              {routeLocations.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
+              {routeLocations.map(({ id, name }) => <option key={id} value={id}>{translatedLocationName(id, name, language)}</option>)}
             </select>
           </label>
           <div className="route-planner-actions">
@@ -140,6 +172,17 @@ export function CampusMap({ locations, children }: Props) {
             {selected ? <button type="button" className="secondary" onClick={() => selectLocation("")}>Limpar destino</button> : null}
           </div>
           {trackingWarning ? <p className="tracking-warning" role="status">{trackingWarning}</p> : null}
+          <details className="map-accessibility">
+            <summary className="secondary"><Accessibility size={18} aria-hidden="true" /> Acessibilidade</summary>
+            <div className="map-accessibility-options">
+              <label><input type="checkbox" checked={mobility} onChange={(event) => setMobility(event.target.checked)} /> Mobilidade</label>
+              <label><input type="checkbox" checked={vision} onChange={(event) => setVision(event.target.checked)} /> Visão</label>
+              <label><input type="checkbox" checked={audio} onChange={(event) => changeAudio(event.target.checked)} /> Áudio</label>
+            </div>
+          </details>
+          {audio ? <button type="button" className="secondary map-audio" onClick={toggleAudio} disabled={!activeRoute} aria-label={speaking ? "Parar áudio do trajeto" : "Ouvir trajeto"} aria-pressed={speaking} title={speaking ? "Parar áudio" : "Ouvir trajeto"}>
+            {speaking ? <VolumeX size={20} aria-hidden="true" /> : <Volume2 size={20} aria-hidden="true" />}
+          </button> : null}
         </div>
       </section>
       <FloorMap
@@ -148,6 +191,7 @@ export function CampusMap({ locations, children }: Props) {
         destinationId={destination?.id}
         destinationName={destination?.name}
         points={activeRoute?.points}
+        largeLabels={vision}
         position={isTracking ? userSvgPos : null}
         onSelect={selectLocation}
       />
@@ -155,7 +199,7 @@ export function CampusMap({ locations, children }: Props) {
     {selected ? <article className="map-place-card panel">
       <div className="map-place-heading">
         <div>
-          <h2>{selected.name}</h2>
+          <h2>{translatedLocationName(selected.id, selected.name, language)}</h2>
           {selected.location || getLocationAddress(selected) ? <p>{selected.location || getLocationAddress(selected)}</p> : null}
         </div>
         {selected.verificationStatus !== "demo" ? <Link className="map-place-link"
