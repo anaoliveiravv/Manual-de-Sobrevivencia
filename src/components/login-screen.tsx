@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Eye, EyeOff, LogIn, LockKeyhole, Mail, Users } from "lucide-react";
+import { Eye, EyeOff, LockKeyhole, Mail, Users } from "lucide-react";
 import { useState } from "react";
 import crest from "@/assets/ceuma.png";
 
@@ -11,6 +11,7 @@ export function LoginScreen() {
   const PasswordIcon = showPassword ? EyeOff : Eye;
 
   return <div className="login-page">
+    <div className="login-blue-space" aria-hidden="true" />
     <section className="login-card" aria-labelledby="login-title">
       <div className="login-brand">
         <Image className="login-crest" src={crest} alt="CEUMA Universidade" width={62} height={61} />
@@ -20,10 +21,10 @@ export function LoginScreen() {
 
       <form className="login-form" onSubmit={(event) => event.preventDefault()}>
         <div className="field login-field">
-          <label htmlFor="admin-email">E-mail</label>
+          <label htmlFor="admin-email">E-mail do administrador</label>
           <div className="login-input-wrap">
             <Mail size={19} aria-hidden="true" />
-            <input id="admin-email" type="email" autoComplete="username" placeholder="Seu e-mail institucional" required />
+            <input id="admin-email" type="email" autoComplete="username" placeholder="Seu e-mail" required />
           </div>
         </div>
         <div className="field">
@@ -38,13 +39,11 @@ export function LoginScreen() {
             </button>
           </div>
         </div>
-        <button className="primary" type="submit" disabled>
-          <LogIn size={19} aria-hidden="true" /> Entrar
-        </button>
+        <button className="primary" type="submit" disabled>Login</button>
       </form>
       <div className="login-divider">ou</div>
       <Link href="/inicio" className="secondary login-guest">
-        <Users size={20} aria-hidden="true" /> Continuar como visitante <ArrowRight size={19} aria-hidden="true" />
+        <Users size={20} aria-hidden="true" /> Sou visitante
       </Link>
     </section>
   </div>;

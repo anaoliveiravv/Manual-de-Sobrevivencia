@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, MapPin, Route } from "lucide-react";
+import { ArrowLeft, Map, MapPin, Route } from "lucide-react";
 import { categories, getLocation, getLocationAddress, getLocations } from "@/data/catalog";
 import { Accordion, FAQList, Status } from "@/components/ui";
 
@@ -51,6 +51,9 @@ export default async function LocationPage({ params, searchParams }: Props) {
         <ul>{references.map((point) => <li key={point}>{point}</li>)}</ul>
       </> : null}
     </section>
+    <Link className="secondary detail-map-link" href={`/mapa?local=${encodeURIComponent(location.id)}`}>
+      <Map size={18} aria-hidden="true" /> Mostrar no mapa
+    </Link>
     {location.services?.length ? <section className="detail-section" aria-labelledby="services-title">
       <h2 id="services-title">Serviços oferecidos</h2>
       <ul>{location.services.map((service) => <li key={service}>{service}</li>)}</ul>
